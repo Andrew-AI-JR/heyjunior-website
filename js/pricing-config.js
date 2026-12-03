@@ -28,19 +28,19 @@ window.JUNIOR_PRICING = {
             trialDays: 14,
             label: 'Standard',
             price: 29.99,
-            dailyLimit: 50
+            dailyLimit: 40
         },
         'pro': {
             trialDays: 14,
             label: 'Pro',
             price: 49.99,
-            dailyLimit: 80
+            dailyLimit: 50
         },
         'enterprise': {
             trialDays: 14,
             label: 'Enterprise',
             price: 99,
-            dailyLimit: 80
+            dailyLimit: 50
         }
     },
     
