@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover the 4-layer tool stack to manage LinkedIn comments for multiple clients. Balance inbound page moderation, outbound founder commenting, and account safety.">
+    <title>Tools to Manage LinkedIn Commenting for Multiple Clients: A Practical Framework for Agencies and Consultants - Junior</title>
+    <link rel="stylesheet" href="../../css/styles.css?v=20261005-cro">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script defer src="../../js/analytics.js?v=20261124-ref"></script>
+    <script src="../../js/api-config.js"></script>
+    <style>
+        .article-container {
+            max-width: 860px;
+            margin: 48px auto;
+            padding: 0 20px;
+        }
+        .article-header {
+            margin-bottom: 32px;
+        }
+        .article-cta {
+            margin: 40px 0 8px;
+            padding: 28px;
+            border-radius: 14px;
+            background: #EEF7FD;
+            border: 1px solid #DCE6EE;
+        }
+        .article-cta h2 { margin: 0 0 8px; font-size: 1.4rem; line-height: 1.25; color: #0B0F14; }
+        .article-cta p { margin: 0 0 16px; color: #5B6674; line-height: 1.6; }
+        .article-cta-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 12px; }
+        .article-cta-secondary { color: #255DB8; font-weight: 700; }
+        .article-cta .article-cta-fine { margin: 0; font-size: 0.88rem; }
+        .article-title {
+            font-size: clamp(2rem, 3vw, 2.9rem);
+            margin-bottom: 14px;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            color: #020617;
+        }
+        .article-meta {
+            color: #64748b;
+            font-size: 0.97rem;
+            font-weight: 500;
+        }
+        .article-featured-image {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            margin-bottom: 32px;
+        }
+        .article-content {
+            max-width: 72ch;
+            font-size: clamp(1.06rem, 1.2vw, 1.2rem);
+            line-height: 1.85;
+            color: #1f2937;
+        }
+        .article-content > *:first-child {
+            margin-top: 0;
+        }
+        .article-content > *:last-child {
+            margin-bottom: 0;
+        }
+        .article-content h2 {
+            margin-top: 2.1em;
+            margin-bottom: 0.8em;
+            line-height: 1.25;
+            letter-spacing: -0.01em;
+            color: #020617;
+        }
+        .article-content h3 {
+            margin-top: 1.7em;
+            margin-bottom: 0.65em;
+            line-height: 1.3;
+            letter-spacing: -0.005em;
+            color: #1e293b;
+        }
+        .article-content h4 {
+            margin-top: 1.4em;
+            margin-bottom: 0.55em;
+            line-height: 1.35;
+            color: #334155;
+        }
+        .article-content p {
+            margin: 0 0 1.3em;
+        }
+        .article-content ul,
+        .article-content ol {
+            margin: 0 0 1.3em 1.35em;
+            padding: 0;
+        }
+        .article-content li {
+            margin-bottom: 0.45em;
+        }
+        .article-content strong {
+            color: #0B0F14;
+        }
+        .article-content a {
+            color: #255DB8;
+            text-decoration-thickness: 0.08em;
+            text-underline-offset: 0.16em;
+        }
+        .article-content blockquote {
+            margin: 0 0 1.5em;
+            padding: 0.9em 1.1em;
+            border-left: 4px solid #94a3b8;
+            color: #334155;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+        .article-content pre {
+            overflow-x: auto;
+            padding: 14px;
+            border-radius: 8px;
+            background: #0B0F14;
+            color: #e2e8f0;
+            margin-bottom: 1.5em;
+            font-size: 0.93em;
+            line-height: 1.6;
+        }
+        .article-content code {
+            font-family: Consolas, "SFMono-Regular", Menlo, Monaco, monospace;
+            font-size: 0.95em;
+            background: #f1f5f9;
+            padding: 0.12em 0.35em;
+            border-radius: 4px;
+        }
+        .article-content pre code {
+            background: transparent;
+            padding: 0;
+        }
+        .article-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.5em;
+            display: block;
+            overflow-x: auto;
+        }
+        .article-content th,
+        .article-content td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .article-content th {
+            background: #f8fafc;
+            color: #0B0F14;
+        }
+        .article-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin: 0.6em 0 1.3em;
+        }
+        .article-content hr {
+            border: none;
+            border-top: 1px solid #e2e8f0;
+            margin: 2em 0;
+        }
+        .article-content figure {
+            margin: 0 0 1.5em;
+        }
+        .article-content figcaption {
+            color: #64748b;
+            font-size: 0.92em;
+            margin-top: 0.55em;
+        }
+        .article-loading {
+            text-align: center;
+            padding: 40px;
+            color: #64748b;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #2F6FD6;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .share-row {
+            display: flex;
+            gap: 12px;
+            margin: 24px 0;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .share-row.top-share {
+            margin-top: 16px;
+            margin-bottom: 0;
+        }
+        .share-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-decoration: none;
+            color: #334155;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .share-button:hover {
+            background: #e2e8f0;
+            color: #0B0F14;
+            border-color: #cbd5e1;
+            text-decoration: none;
+        }
+        .share-button svg {
+            width: 16px;
+            height: 16px;
+            margin-right: 8px;
+            fill: currentColor;
+        }
+        @media (max-width: 768px) {
+            .article-container {
+                margin: 28px auto;
+                padding: 0 16px;
+            }
+            .article-header {
+                margin-bottom: 24px;
+            }
+            .article-content {
+                font-size: 1.04rem;
+                line-height: 1.75;
+            }
+            .article-content table {
+                font-size: 0.93rem;
+            }
+            .article-content pre {
+                padding: 12px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/brand.css?v=20261111-pop2">
+
+    <link rel="canonical" href="https://heyjunior.ai/blog/tools-manage-linkedin-commenting-multiple-clients/">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://heyjunior.ai/blog/tools-manage-linkedin-commenting-multiple-clients/">
+    <meta property="og:title" content="Tools to Manage LinkedIn Commenting for Multiple Clients: A Practical Framework for Agencies and Consultants">
+    <meta property="og:description" content="Discover the 4-layer tool stack to manage LinkedIn comments for multiple clients. Balance inbound page moderation, outbound founder commenting, and account safety.">
+    <meta property="og:image" content="https://assets.bevisible.app/featured-images/j575adjr6y0xf2jzmb437af1398k1z14/tools-to-manage-linkedin-commenting-for-multiple-c-1797529674513-no9rkg.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://heyjunior.ai/blog/tools-manage-linkedin-commenting-multiple-clients/">
+    <meta name="twitter:title" content="Tools to Manage LinkedIn Commenting for Multiple Clients: A Practical Framework for Agencies and Consultants">
+    <meta name="twitter:description" content="Discover the 4-layer tool stack to manage LinkedIn comments for multiple clients. Balance inbound page moderation, outbound founder commenting, and account safety.">
+    <meta name="twitter:image" content="https://assets.bevisible.app/featured-images/j575adjr6y0xf2jzmb437af1398k1z14/tools-to-manage-linkedin-commenting-for-multiple-c-1797529674513-no9rkg.png">
+    
+</head>
+<body data-page="article" class="i18n-ready">
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="../../index.html"><img src="../../images/junior-logo.png" alt="Junior Logo" class="logo-img"></a>
+            </div>
+            <button class="mobile-menu-toggle" aria-label="Toggle mobile menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <div class="nav-group">
+                    <li><a href="index.html#use-cases">Use Cases</a></li>
+                    <li><a href="index.html#features">Features</a></li>
+                    <li><a href="../../why-commenting-works.html">Why Commenting Works</a></li>
+                    <li><a href="../../blog.html">Blog</a></li>
+                    <li><a href="../../try-it.html">Try It</a></li>
+                    <li><a href="help.html">Help</a></li>
+                </div>
+                <div class="nav-actions">
+                    <li><a href="register.html?src=article-nav&amp;audience=company&amp;identity=personal" class="cta-button" id="article-nav-trial">Start free trial</a></li>
+                    <li><a href="portal.html" class="nav-login-link">Login</a></li>
+                </div>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="article-container" style="padding-top: 120px;">
+        <a href="../../blog.html" class="back-link">← Back to Blog</a>
+        
+        <div id="article-content">
+            <div class="article-loading">Loading article...</div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Junior. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        window.__INITIAL_ARTICLE_DATA__ = {"id": 196, "slug": "tools-manage-linkedin-commenting-multiple-clients", "title": "Tools to Manage LinkedIn Commenting for Multiple Clients: A Practical Framework for Agencies and Consultants", "excerpt": "Discover the 4-layer tool stack to manage LinkedIn comments for multiple clients. Balance inbound page moderation, outbound founder commenting, and account safety.", "featured_image_url": "https://assets.bevisible.app/featured-images/j575adjr6y0xf2jzmb437af1398k1z14/tools-to-manage-linkedin-commenting-for-multiple-c-1797529674513-no9rkg.png", "published_at": "2026-12-20T17:25:00+00:00", "content": "# Tools to Manage LinkedIn Commenting for Multiple Clients: A Practical Framework for Agencies and Consultants\n\nMost teams shopping for tools to manage LinkedIn commenting for multiple clients buy the wrong software category in week one. An agency signs a retainer promising active executive visibility, buys a well-known social media inbox like Agorapulse or Sprout Social, connects every client page, and then hits a wall. The inbox handles replies on the client's own Company Page posts, yet it cannot browse a prospect's feed or leave thoughtful comments from a founder's personal profile.\n\nSwitching to a generic LinkedIn outreach bot creates the opposite problem. Cloud-hosted automation platforms built for connection requests and cold DM sequences often treat comments as an afterthought, firing off canned one-liners from datacenter IP addresses that erode a client's reputation and put their account at risk.\n\nManaging LinkedIn comments across five, fifteen, or fifty client accounts requires splitting the problem in half before choosing a single tool. One workflow handles **inbound moderation** on posts your clients publish or promote. The other handles **outbound strategic commenting** from your clients' personal profiles onto buyer, partner, and industry-creator threads. Almost no single platform solves both workflows well, which is why top-performing agencies build a four-layer stack instead of hunting for an all-in-one miracle tool.\n\n---\n\n## Why \"LinkedIn Comment Management\" Means Two Completely Different Workflows\n\nWhen a client asks your team to manage their LinkedIn comments, they usually mean one of two things, and mixing them up breaks both your delivery margins and your tool selection.\n\n### Track 1: Inbound Comment Moderation\n\nInbound moderation covers every reply arriving on content your agency publishes or boosts on a client's behalf. This includes organic Company Page updates, LinkedIn ad creatives, newsletter editions, and, depending on API permissions, certain executive posts.\n\nThe operational goal here is brand stewardship and speed. Your account managers need to filter out spam, answer product questions, escalate support issues, route warm commenters to sales, and keep response times tight without sharing raw LinkedIn passwords across a ten-person team. Unified social inboxes dominate this track because LinkedIn's official marketing APIs are built for Company Page publishing, ad management, and moderation permissions.\n\n### Track 2: Outbound Strategic Commenting\n\nOutbound commenting flips the direction completely. Instead of waiting for buyers to comment on your client's posts, your team comments *as* the client on relevant discussions happening across your client's target market. A B2B SaaS founder chimes in on a Chief Revenue Officer's post about pipeline forecasting. A fractional CFO adds nuance to a venture partner's thread on burn multiples. A recruiting consultant weighs in on a hiring manager's post about engineering retention.\n\nThe goal here is not customer support. It is bypassing crowded DM inboxes and turning public visibility into profile visits, warm connections, and client conversations. Because this activity happens on personal profiles and third-party feeds, standard social media management suites cannot execute it. You need tools built specifically for post discovery, context-aware reply drafting, local account safety, and multi-client voice control.\n\n![Side-by-side comparison diagram showing Track 1 Inbound Moderation versus Track 2 Outbound Strategic Commenting on LinkedIn.](https://assets.bevisible.app/inline-images/j575adjr6y0xf2jzmb437af1398k1z14/inline-1-1797529646079-2dt05w.png)\nUnderstanding which track drives your client retainers immediately clarifies why Reddit threads, G2 comparisons, and agency roundups frequently contradict each other. A paid social agency praising NapoleonCat for ad comment moderation and a founder-led growth agency praising an AI commenting assistant are solving two unrelated problems under the same label.\n\n---\n\n## The 4-Layer Stack Framework for Multi-Client LinkedIn Commenting\n\nRather than comparing twenty tools on a single flat checklist, evaluate software by the job it performs inside a four-layer operating stack. An agency running paid social campaigns may only need Layers 1 and 4. A B2B ghostwriting or lead generation shop will rely heavily on Layers 2, 3, and 4.\n\n| Stack Layer | Primary Job | LinkedIn Surface | Typical Safety & Access Model | Best Fit |\n| :--- | :--- | :--- | :--- | :--- |\n| **Layer 1: Unified Social Inboxes** | Moderate inbound comments, hide spam, assign replies | Company Pages and LinkedIn Ads | Official API via OAuth permissions | Paid social, brand SMM, enterprise marketing teams |\n| **Layer 2: Outbound Commenting Engines** | Discover relevant threads and draft authentic replies | Personal profiles on third-party feeds | Local machine execution or browser-assisted workflows | Executive ghostwriters, lead gen agencies, consultants |\n| **Layer 3: Multi-Sender & Signal Tools** | Manage resulting DMs and source target post lists | Personal profiles and Sales Navigator | Multi-account uniboxes, cloud rotation, or scrapers | Outbound agencies pairing comments with DM follow-ups |\n| **Layer 4: Voice & Attribution Ops** | Store client bios, approve drafts, track pipeline | Internal agency workspace | Notion, spreadsheets, Slack, CRM integrations | Every multi-client team scaling past three accounts |\n\nIf you are auditing your broader agency software stack beyond commenting alone, our [LinkedIn Tools for Lead Gen Agencies Evaluation Checklist](https://www.heyjunior.ai/blog/linkedin-tools-lead-gen-agencies-evaluation-checklist) breaks down how outreach, enrichment, and engagement software fit together without overlapping subscriptions.\n\n---\n\n## Layer 1 Tools: Unified Social Inboxes for Inbound Comment Moderation\n\nWhen clients publish high-frequency Company Page content or spend meaningful budget on LinkedIn Sponsored Content, inbound comments pile up quickly. Leaving spam links or unanswered pricing questions sitting under an active ad wastes media spend. Layer 1 platforms centralize all incoming replies into a single triage queue with team assignments and approval trails.\n\n### Agorapulse\n\nAgorapulse stands out for agencies running both organic social and paid LinkedIn campaigns. Its centralized inbox captures comments across organic LinkedIn posts and LinkedIn ads, allowing account coordinators to assign threads to specific teammates, leave internal notes, and reply without logging directly into client accounts. Its role-based permission settings also make it straightforward to keep junior writers from publishing without review, which [Swydo's LinkedIn automation agency guide](https://www.swydo.com/blog/best-linkedin-automation-tools/) highlights as a strength for mid-market workflows.\n\nWhere it hits a ceiling is personal-profile outbound activity. Agorapulse keeps your client's owned pages clean and responsive, yet it will not help an executive comment on prospects' posts across their feed.\n\n### Sprout Social\n\nFor agencies serving enterprise accounts or regulated industries such as healthcare and financial services, Sprout Social's Smart Inbox offers deep conversation history and governance. Account managers can view prior interactions with a specific commenter before replying, route sensitive inquiries to compliance reviewers, and maintain clear audit logs. Agency practitioners on [Reddit's Social Media Marketing community](https://www.reddit.com/r/SocialMediaMarketing/comments/1hnxvdo/best_smm_tool_to_manage_multiple_clients_socials/) consistently point to Sprout Social when client governance and reporting depth matter more than per-seat cost.\n\nThe tradeoff is budget and scope. Per-user pricing scales steeply when you add multiple strategists and client stakeholders, making Sprout Social overkill for lean retainers focused purely on founder visibility.\n\n### NapoleonCat\n\nNapoleonCat earns its place in Layer 1 through rule-based auto-moderation. If your clients run broad top-of-funnel campaigns that attract bot replies, competitor pitching, or repetitive FAQ questions in the comments, NapoleonCat lets agencies filter spam automatically and trigger structured responses to routine inquiries.\n\nAuto-moderation works well for housekeeping on high-volume brand pages, though agencies should restrict automated replies strictly to factual logistics such as event links or support portals. Using rigid keyword auto-replies on nuanced buyer questions quickly creates awkward public exchanges.\n\n### SocialPilot\n\nAgencies managing large rosters of small-business or local-market profiles often struggle with enterprise social inbox pricing. SocialPilot solves that margin problem with a cost-effective unified inbox and agency-focused white-label branding options. You can organize client workspaces cleanly, share branded reports, and handle day-to-day page replies without blowing up software overhead.\n\n### Where Layer 1 Tools Stop Working\n\nEvery Layer 1 platform shares the same structural boundary dictated by LinkedIn's API. They are designed to manage *inbound* activity on assets your client owns. If your agency sells executive thought leadership, warm outbound, or founder-led pipeline generation, buyers rarely live inside your client's Company Page comment section. They live on personal feeds, responding to peers, analysts, and industry creators. Covering that territory requires Layer 2.\n\n---\n\n## Layer 2 Tools: Outbound Commenting Engines for Personal Profiles\n\nOutbound commenting has quietly become one of the highest-signal engagement channels on LinkedIn because traditional cold DMs are saturated. Prospects ignore templated pitches in their message requests, yet they consistently read thoughtful replies left on posts they spent thirty minutes writing.\n\nWhen agencies try to scale outbound commenting manually across ten or twenty client executives, three bottlenecks show up immediately:\n\n1. **Discovery fatigue:** Account managers waste 40 minutes per client scrolling noisy feeds trying to find five relevant posts published in the last 24 hours.\n2. **Voice drift:** Switching rapidly between a cybersecurity CTO, a recruiting agency owner, and a SaaS VP of Marketing causes writers to default to bland corporate phrasing.\n3. **Account risk:** Logging into dozens of client accounts from a shared office browser or routing traffic through cheap cloud proxies triggers LinkedIn security checkpoints.\n\n### Evaluating Junior for Multi-Client Outbound Commenting\n\n[Junior](https://www.heyjunior.ai/) is built directly around solving outbound strategic commenting rather than automating cold connection blasts or DM spam. Instead of pushing generic one-liners into crowded inboxes, Junior identifies relevant discussions across LinkedIn and drafts context-aware, human-sounding replies anchored to the user's unique bio and goals.\n\nFor agencies, sales teams, and consultants managing client visibility, two architectural details separate Junior from standard browser extensions and cloud bots:\n\n* **Bio-grounded drafting:** Generic AI comment extensions read only the post in front of them, producing hollow summaries like \"Great breakdown of retention metrics!\" Because Junior incorporates the client's specific bio and positioning goals into draft generation, replies naturally reflect the client's actual point of view and expertise.\n* **Local machine execution:** Unlike cloud-based connection and outreach tools that run client sessions on remote servers, Junior runs locally on the user's machine and follows natural interaction patterns. That local footprint protects account safety by avoiding shared datacenter IP signatures and abrupt server-side session handoffs.\n\nFrom an operational standpoint, local execution also introduces a clear requirement agencies should plan for upfront. Because the software runs locally rather than as a multi-tenant cloud portal, you need clean browser-profile isolation per client and clear ownership over which account manager runs which client machine or dedicated user profile. That extra discipline takes fifteen minutes to configure per client during onboarding and prevents the cross-account session contamination that plagues sloppy agency setups.\n\n### What to Avoid in Layer 2 Software\n\nBe skeptical of any Chrome extension or cloud tool promising \"100% autonomous AI commenting while you sleep\" across unlimited client accounts. Two failure modes appear reliably when agencies deploy zero-review auto-commenters:\n\n* **Tone-deaf replies on sensitive posts:** An executive's network routinely posts about layoffs, company shutdowns, family health news, or industry controversies. A bot programmed to drop upbeat commentary on every post matching a keyword will eventually embarrass your client in public.\n* **Identical cadence signatures:** Tools that burst out 25 comments in four minutes from a cloud server create behavioral patterns that automated platform defenses detect quickly.\n\nIf you want a deeper rubric for vetting AI drafting quality before putting it near client profiles, review our [Use AI to Generate Authentic LinkedIn Engagement Evaluation Checklist](https://www.heyjunior.ai/blog/ai-linkedin-engagement-evaluation-checklist).\n\n---\n\n## Layer 3 Tools: Multi-Sender Outreach, DM Triage, and Signal Extraction\n\nStrategic commenting rarely operates in isolation. Once a client's comments start earning replies, profile views, and connection requests from target buyers, someone has to manage the downstream conversation and keep target post lists fresh. Layer 3 covers the surrounding infrastructure that supports outbound commenting without replacing it.\n\n### HeyReach\n\nHeyReach is engineered for agencies and outbound teams running multi-sender LinkedIn campaigns. As noted in [HeyReach's breakdown of LinkedIn messaging automation tools](https://www.heyreach.io/blog/linkedin-messaging-automation-tools), its core capabilities center on multi-sender account rotation and **Unibox**, a unified inbox that consolidates DM conversations across every LinkedIn account you manage.\n\nWhere does HeyReach fit alongside commenting? Treat it as downstream conversation infrastructure rather than a commenting writer. Once strategic comments warm up a target account and prospects accept a connection request or message your client back, a unified messaging inbox helps SDR teams and lead gen managers avoid dropping leads across ten separate LinkedIn tabs. Always remember that commenting and messaging serve different roles: use Layer 2 to earn attention in public threads, and use messaging triage to convert warm replies in private.\n\n### PhantomBuster\n\n[HeyReach's broader review of LinkedIn automation tools](https://www.heyreach.io/blog/best-linkedin-automation-tools) highlights PhantomBuster for data extraction and code-free workflow chaining. In a multi-client commenting operation, PhantomBuster is most useful upstream as a signal and list builder rather than a voice tool.\n\nFor example, an agency can use extraction workflows to identify active creators, event attendees, or high-engagement prospect profiles in a niche so account managers know *whose* posts are worth monitoring each week. Do not fall into the trap of wiring an automated scraper directly into an automated commenter on the same client session. Combining heavy profile scraping with automated posting from a single account multiplies daily action counts unnecessarily and creates avoidable risk.\n\n### Kondo\n\nWhen outbound commenting works, client executives often see a sudden spike in incoming DMs, connection notes, and follow-up threads. In [LinkedIn's curated guide to trusted content management tools](https://www.linkedin.com/top-content/marketing/linkedin-marketing-guide/trusted-tools-for-linkedin-content-management/), practitioners highlight **Kondo** for keeping LinkedIn DM inboxes sane through keyboard-driven triage, reminders, and labeling.\n\nIf a founder prefers handling their own direct messages while your agency handles content and public commenting, recommending Kondo as part of client onboarding stops warm comment leads from getting buried under automated recruiter and vendor spam.\n\n---\n\n## Layer 4: The Voice, Approval, and Attribution Stack Most Agencies Skip\n\nSoftware fails multi-client teams most often not because a button stops working, but because three account coordinators write comments for twelve executives with no shared memory. Within three weeks, every client sounds like the same mid-level marketing manager.\n\nAs experienced operators in [LinkedIn's content management guide](https://www.linkedin.com/top-content/marketing/linkedin-marketing-guide/trusted-tools-for-linkedin-content-management/) point out, resilient solo and agency workflows pair specialized execution apps with lightweight knowledge and glue layers such as **Notion**, structured **LLM prompts**, and **Zapier** handoffs.\n\n### What Belongs in a Client \"Comment Voice Card\"\n\nBefore your team leaves a single outbound comment on a client's behalf, store a one-page Voice Card inside Notion or your project hub. Keep it concrete enough that a new strategist can read it in three minutes and sound like the client:\n\n* **Core bio and positioning:** Who the client helps, what contrarian beliefs they hold, and what topics they intentionally avoid.\n* **Three recurring angles:** Concrete lessons from their career (for example, \"enterprise onboarding fails in procurement, not product\" or \"seed startups over-hire SDRs before founder-led sales works\").\n* **Hard stylistic bans:** Words, punctuation habits, or openings the client hates, such as \"Congrats on the launch!\", \"Love this perspective!\", or excessive bullet points.\n* **Escalation triggers:** Topics requiring explicit client approval before replying, such as competitor callouts, pricing debates, or regulatory commentary.\n\n### A Scenario From Multi-Client Agency Operations\n\nConsider a five-person B2B ghostwriting and social-selling agency managing ten SaaS founder profiles in overlapping fintech and revops niches. Early in their rollout, two different account coordinators used generic feed scrolling on a Tuesday morning and left remarkably similar comments under the same prominent venture capitalist's post\u2014both opening with \"Spot on\u2014most founders miss this exact nuance...\" within twelve minutes of each other.\n\nThe VC did not notice, yet one of the SaaS founders happened to follow the other founder, spotted both replies side by side, and immediately questioned whether the agency was recycling templates across competing accounts.\n\nThe agency fixed the failure in 48 hours without slowing down delivery. First, they assigned each client to a single dedicated strategist's local workspace and tagged every client's target creator list inside Notion so no two direct competitors targeted identical posts on the same morning. Second, they replaced ad-hoc prompt writing with bio-grounded reply drafts reviewed in a 15-minute morning queue. Third, they paired comment activity with lightweight conversion tracking so clients could see which commented threads sparked profile visits and inbound DMs.\n\n![Top-down view of a client voice card and agency review checklist for multi-client LinkedIn commenting governance.](https://assets.bevisible.app/inline-images/j575adjr6y0xf2jzmb437af1398k1z14/inline-2-1797529642925-0wd2p3.png)\nIf your team struggles to prove ROI from public engagement beyond vanity impressions, our [Tools to Track LinkedIn Commenting Performance Evaluation Checklist](https://www.heyjunior.ai/blog/tools-track-linkedin-commenting-performance-2) walks through practical attribution methods that connect comments to profile views, connection acceptance, and pipeline conversations.\n\n---\n\n## Contrarian Reality Check: Why Hands-Off Auto-Commenting Backfires\n\nA significant portion of LinkedIn automation marketing sells the fantasy of total hands-off scale: plug in twenty client cookies, pick ten keywords, set a daily limit of fifty comments, and collect retainers at 90% gross margin.\n\nIn practice, zero-review auto-commenting is one of the fastest ways to lose high-value client retainers. Even when an AI model writes grammatically clean sentences, removing human judgment introduces three structural defects:\n\n1. **Zero awareness of room temperature:** Algorithms routinely misread irony, grief, subtle industry politics, or sarcastic takes. One tone-deaf automated comment on a respected peer's post can undo six months of executive credibility.\n2. **Audience pattern recognition:** LinkedIn buyers are increasingly alert to synthetic engagement. When a profile comments identically structured three-sentence summaries across twenty disparate topics every day at exact intervals, peers stop taking that executive seriously.\n3. **Wasted positioning opportunities:** The real ROI of commenting comes from injecting a specific war story, metric, or sharp follow-up question that makes the post author curious enough to click the commenter's headline. Generic agreement never triggers that click.\n\nThe sustainable middle ground for agencies is **human-in-the-loop acceleration**. Let software handle target-thread discovery and context-aware first drafts grounded in the client's bio, then spend 15 to 20 minutes per client reviewing, sharpening, and approving the best 8 to 12 replies. You still eliminate 70% of manual scrolling and writer's block while keeping every public word defensible in front of the client.\n\nFor teams pairing commenting with warm outbound sequences, see how strategic replies fit ahead of outreach in our [Warm Up Outbound Leads on LinkedIn Evaluation Checklist](https://www.heyjunior.ai/blog/warm-up-outbound-leads-linkedin-checklist).\n\n---\n\n## Choosing the Right Tool Stack by Multi-Client Business Model\n\nDifferent agency models break under different constraints. A paid social agency needs SLA reporting and spam hiding; an executive ghostwriter needs authentic personal-profile reach and zero risk of account restriction. Match your stack to the actual retainer you sell.\n\n| Agency / Consultant Model | Primary Commenting Bottleneck | Recommended Core Stack | Operational Guardrail |\n| :--- | :--- | :--- | :--- |\n| **Paid Social & Brand SMM Agency** | High inbound comment volume on Company Pages and ads | Layer 1 (Agorapulse, NapoleonCat, or Sprout Social) + Layer 4 reporting | Lock down ad-comment escalation rules for pricing and support complaints |\n| **Executive Ghostwriting & Founder-Led Growth** | Finding niche posts and sounding authentically like each founder | Layer 2 ([Junior](https://www.heyjunior.ai/)) + Layer 4 (Notion Voice Cards) + Kondo for resulting DMs | Keep isolated local browser profiles and strict human review on sensitive topics |\n| **B2B Lead Gen Agency (Warm Outbound)** | Breaking through crowded DM inboxes and coordinating follow-ups | Layer 2 (Junior for comment warm-ups) + Layer 3 (HeyReach Unibox / PhantomBuster lists) | Never spike scraping, commenting, and DM blasts on the same day |\n| **Fractional Executive / Solo Consultant (2\u20135 clients)** | Limited time per day across personal and advisory profiles | Layer 2 (local-first commenting tool) + lightweight Notion target list | Cap daily output to 5\u201310 high-intent threads per profile during a single focused block |\n\nIf your clients are mostly startup founders trying to build outbound demand from their own voices, our [How Founders Can Use LinkedIn Comments to Build Pipeline Evaluation Checklist](https://www.heyjunior.ai/blog/how-founders-use-linkedin-comments-build-pipeline) outlines how to turn daily comment habits into repeatable discovery calls.\n\n---\n\n## Account Safety, Session Isolation, and Client Governance Rules\n\nTouching a client's LinkedIn account carries real operational liability. For many founders, consultants, and sales leaders, their LinkedIn profile holds ten years of professional network equity. One careless automation mistake can trigger temporary restrictions or identity verification loops that stall their business.\n\nBefore onboarding your next client onto any commenting workflow, lock down four governance rules.\n\n### 1. Respect Local vs. Cloud Execution Boundaries\n\nCloud-based automation tools typically maintain client sessions on remote servers, often routing traffic through shared or rotating proxy infrastructure. When a client logs into LinkedIn from Chicago in the morning while a cloud server fires actions from another region twenty minutes later, LinkedIn's risk systems notice the geographic and fingerprint mismatch immediately.\n\nUsing tools that execute locally on a consistent machine\u2014the model Junior uses to preserve natural interaction patterns\u2014eliminates remote datacenter anomalies. Pair that with clear client communication asking executives not to run competing browser extensions simultaneously on the same profile.\n\n### 2. Isolate Browser Profiles Strictly Per Client\n\nNever manage five client LinkedIn sessions by logging in and out inside a single Chrome window. Use separate OS users or dedicated browser profiles so cookies, local storage, and session tokens never bleed across client accounts. Keep a clean password-manager vault with two-factor authentication protocols agreed upon during onboarding.\n\n### 3. Ramp Cadence Gradually\n\nIf a client's personal profile has left two comments in the past six months, jumping straight to twenty outbound comments on Monday morning looks unnatural regardless of which tool you use. Ramp volume progressively across the first two to three weeks:\n\n* **Week 1:** 3 to 5 high-thoughtfulness comments per day on familiar industry creators and existing connections.\n* **Week 2:** 6 to 10 comments per day, expanding to second-degree target accounts and active prospect posts.\n* **Week 3 onward:** Steady 8 to 15 comments per business day during realistic working hours in the client's local time zone, spaced naturally rather than clustered into a five-minute burst.\n\n### 4. Define Pre-Approved Lanes vs. Mandatory Sign-Off\n\nWaiting three days for a busy CEO to approve a comment on a trending LinkedIn post kills the entire advantage of commenting early. Instead, get written sign-off during onboarding on **safe commentary lanes** (for instance, sharing operational lessons from past product launches or asking clarifying questions on benchmark studies) alongside **red-zone topics** that always require client approval (legal rulings, M&A rumors, competitor critiques, or political debates).\n\nFor a complete pre-flight checklist covering permissions, warm-up pacing, and technical isolation across multiple client profiles, bookmark our [Safe LinkedIn Automation for Managing Multiple Client Accounts Evaluation Checklist](https://www.heyjunior.ai/blog/safe-linkedin-automation-multiple-client-accounts-checklist) and [How Agencies Can Safely Scale LinkedIn Engagement Evaluation Checklist](https://www.heyjunior.ai/blog/how-agencies-can-safely-scale-linkedin-engagement-evaluation-checklist).\n\n---\n\n## Frequently Asked Questions About Managing LinkedIn Comments for Multiple Clients\n\n### Can one social media tool manage both Company Page replies and outbound commenting on personal profiles?\n\nIn almost all cases, no. Traditional social media management suites like Agorapulse, Sprout Social, SocialPilot, and NapoleonCat rely on LinkedIn's official API, which supports managing inbound comments on Company Pages and LinkedIn ads. Those APIs do not allow third-party dashboards to browse personal home feeds and leave outbound comments on other users' posts. Agencies delivering both services pair a Layer 1 social inbox for brand page moderation with a Layer 2 outbound commenting workflow for executive personal profiles.\n\n### Is it safe to use AI commenting tools across multiple client LinkedIn accounts?\n\nSafety has two halves: technical safety and reputational safety. Technical safety depends on running natural interaction patterns from consistent local environments rather than hammering LinkedIn from shared cloud servers or chaining aggressive scrapers onto the same profile. Reputational safety requires grounding drafts in each client's actual bio and expertise, followed by brief human review before posting so tone-deaf or generic replies never go live under a client's name.\n\n### How many daily outbound comments should an agency leave per client?\n\nQuality and placement matter far more than raw volume. For most B2B executive and sales profiles, leaving 5 to 15 thoughtful, multi-sentence comments per business day on relevant buyer and industry posts outperforms 50 one-line remarks while staying well inside natural human browsing patterns. Always start lower during the first two weeks if the client's account was previously dormant, and prioritize commenting early on posts with active target-buyer audiences.\n\n---\n\n## Putting Your Multi-Client Commenting Stack Together\n\nBuilding a reliable commenting operation across multiple clients starts with refusing to force one tool into a job it was never built to handle. Separate your retainers cleanly into inbound moderation and outbound strategic commenting, then assemble the leanest stack that protects both client voice and account health.\n\nStart with a quick three-step rollout this week:\n\n1. **Audit your current client deliverables:** Separate Company Page and ad moderation (Layer 1) from personal-profile visibility and pipeline conversations (Layer 2).\n2. **Standardize client Voice Cards first:** Document every client's bio, core opinions, banned phrases, and red-zone topics before increasing daily comment volume.\n3. **Pilot your Layer 2 workflow on two accounts:** Run a disciplined two-week pilot using local-first drafting and human review\u2014whether through [Junior](https://www.heyjunior.ai/) for bio-grounded outbound commenting or a paired triage inbox like HeyReach Unibox or Kondo for downstream replies\u2014and measure actual profile views, connection acceptances, and DM conversations before rolling it across your full roster.", "created_at": "2026-12-20T17:49:22.716687+00:00", "updated_at": "2026-12-20T17:49:22.716694+00:00"};
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+    <script>
+        function looksLikeHtml(content) {
+            return /<\/?[a-z][\s\S]*>/i.test(content);
+        }
+
+        function escapeHtml(content) {
+            return content
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatPlainText(content) {
+            return content
+                .split(/\n{2,}/)
+                .map(paragraph => `<p>${escapeHtml(paragraph).replace(/\n/g, '<br>')}</p>`)
+                .join('');
+        }
+
+        // The page header already renders the title, so drop a leading H1 the CMS repeats in the body.
+        function stripLeadingTitle(content) {
+            if (looksLikeHtml(content)) {
+                return content.replace(/^\s*<h1\b[^>]*>[\s\S]*?<\/h1>\s*/i, '');
+            }
+            return content.replace(/^\s*#\s+[^\n]*\n+/, '');
+        }
+
+        function renderArticleBody(rawContent) {
+            const content = stripLeadingTitle((rawContent || '').trim()).trim();
+            if (!content) {
+                return '<p>This article has no content yet.</p>';
+            }
+
+            if (looksLikeHtml(content)) {
+                if (window.DOMPurify) {
+                    return window.DOMPurify.sanitize(content);
+                }
+                return content;
+            }
+
+            if (window.marked) {
+                const markdownHtml = window.marked.parse(content, {
+                    gfm: true,
+                    breaks: true,
+                    mangle: false,
+                    headerIds: true
+                });
+                if (window.DOMPurify) {
+                    return window.DOMPurify.sanitize(markdownHtml);
+                }
+                return markdownHtml;
+            }
+
+            return formatPlainText(content);
+        }
+
+        function createShareButtons(url, title, position) {
+            const encodedUrl = encodeURIComponent(url);
+            const encodedTitle = encodeURIComponent(title);
+            
+            const buttons = [
+                {
+                    name: 'LinkedIn',
+                    url: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
+                    icon: '<svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>'
+                },
+                {
+                    name: 'X',
+                    url: `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`,
+                    icon: '<svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>'
+                },
+                {
+                    name: 'Facebook',
+                    url: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
+                    icon: '<svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>'
+                },
+                {
+                    name: 'WhatsApp',
+                    url: `https://api.whatsapp.com/send?text=${encodedTitle}%20${encodedUrl}`,
+                    icon: '<svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>'
+                },
+                {
+                    name: 'Reddit',
+                    url: `https://reddit.com/submit?url=${encodedUrl}&title=${encodedTitle}`,
+                    icon: '<svg viewBox="0 0 24 24"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.688-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/></svg>'
+                },
+                {
+                    name: 'Email',
+                    url: `mailto:?subject=${encodedTitle}&body=${encodedUrl}`,
+                    icon: '<svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>'
+                }
+            ];
+
+            let html = `<div class="share-row ${position === 'top' ? 'top-share' : ''}">`;
+            
+            buttons.forEach(btn => {
+                html += `<a href="${btn.url}" target="_blank" rel="noopener noreferrer" class="share-button" data-cta="share-${position}-${btn.name.toLowerCase()}">
+                    ${btn.icon} ${btn.name}
+                </a>`;
+            });
+
+            html += `<button class="share-button" onclick="navigator.clipboard.writeText('${url.replace(/'/g, "\\'")}'); alert('Link copied to clipboard!');" data-cta="share-${position}-copy">
+                <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg> Copy Link
+            </button>`;
+
+            if (navigator.share) {
+                html += `<button class="share-button" onclick="navigator.share({title: '${title.replace(/'/g, "\\'")}', url: '${url.replace(/'/g, "\\'")}'}).catch(console.error);" data-cta="share-${position}-native">
+                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg> Share
+                </button>`;
+            }
+
+            html += `</div>`;
+            return html;
+        }
+
+        document.addEventListener('DOMContentLoaded', async function() {
+            const container = document.getElementById('article-content');
+            
+            try {
+                let post;
+                
+                // If we have injected data (static page), use it directly
+                if (window.__INITIAL_ARTICLE_DATA__) {
+                    post = window.__INITIAL_ARTICLE_DATA__;
+                } else {
+                    // Otherwise, we are on the dynamic route, fetch from API
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const slug = urlParams.get('slug');
+                    
+                    if (!slug) {
+                        throw new Error('Article not found.');
+                    }
+                    
+                    // Redirect to the new static URL format
+                    window.location.replace(`/blog/${slug}/`);
+                    return;
+                }
+                
+                document.title = `${post.title} - Junior`;
+                
+                const date = new Date(post.published_at).toLocaleDateString();
+                const assetRoot = window.__INITIAL_ARTICLE_DATA__ ? '../../' : '';
+                const ctaSrc = 'blog-' + String(post.slug || 'article').replace(/[^a-z0-9-]/gi, '').slice(0, 60);
+                const isJobSeekerPost = /(job|recruit|hiring|career|resume|interview|candidate|applicant|sonara)/i
+                    .test((post.slug || '') + ' ' + (post.title || ''));
+                const tryItHref = assetRoot + 'try-it.html?goal=' + (isJobSeekerPost ? 'jobs' : 'sales') + '&src=' + encodeURIComponent(ctaSrc);
+                const trialHref = isJobSeekerPost
+                    ? assetRoot + 'register.html?src=' + encodeURIComponent(ctaSrc) + '&audience=jobseeker&identity=personal'
+                    : assetRoot + 'register.html?plan=enterprise&src=' + encodeURIComponent(ctaSrc) + '&audience=company&identity=company';
+                const navTrial = document.getElementById('article-nav-trial');
+                if (navTrial && isJobSeekerPost) {
+                    navTrial.href = assetRoot + 'register.html?src=article-nav&audience=jobseeker&identity=personal';
+                }
+                
+                const safeTitle = escapeHtml(post.title || '');
+                let html = `
+                    <header class="article-header">
+                        <h1 class="article-title">${safeTitle}</h1>
+                        <div class="article-meta">Published on ${date}</div>
+                    </header>
+                `;
+
+                const shareUrl = window.location.origin + window.location.pathname;
+                html += createShareButtons(shareUrl, post.title, 'top');
+                
+                if (post.featured_image_url) {
+                    html += `<img src="${escapeHtml(post.featured_image_url)}" alt="${safeTitle}" class="article-featured-image">`;
+                }
+                
+                html += `
+                    <div class="article-content">
+                        ${renderArticleBody(post.content)}
+                    </div>
+                    <aside class="article-cta" aria-label="Try Junior">
+                        <h2>${isJobSeekerPost ? 'See what Junior would say on a recruiter or hiring manager post' : 'See what Junior would say on a post from your market'}</h2>
+                        <p>${isJobSeekerPost ? 'Paste a real LinkedIn post and get the comment Junior would write for your job search. No login needed.' : 'Paste a real LinkedIn post and get the comment Junior would write for your business. No login needed.'}</p>
+                        <div class="article-cta-actions">
+                            <a href="${tryItHref}" class="primary-button" data-cta="article-cta-try-it">See a sample comment</a>
+                            <a href="${trialHref}" class="article-cta-secondary" data-cta="article-cta-trial">Start a 14-day free trial</a>
+                        </div>
+                        <p class="article-cta-fine">14 days free on every plan. Card required, $0 today, cancel anytime.</p>
+                    </aside>
+                `;
+                
+                html += createShareButtons(shareUrl, post.title, 'bottom');
+                
+                container.innerHTML = html;
+            } catch (err) {
+                container.innerHTML = `<p>${err.message}</p>`;
+                console.error(err);
+            }
+        });
+    </script>
+</body>
+</html>
