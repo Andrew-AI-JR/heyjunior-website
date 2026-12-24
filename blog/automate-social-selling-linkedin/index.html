@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn how to automate social selling on LinkedIn safely. Discover buying signals, automate thoughtful commenting, and build pipeline without spammy cold DMs.">
+    <title>How to Automate Social Selling on LinkedIn Without Turning Your Pipeline Into Inbox Spam - Junior</title>
+    <link rel="stylesheet" href="../../css/styles.css?v=20261005-cro">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script defer src="../../js/analytics.js?v=20261124-ref"></script>
+    <script src="../../js/api-config.js"></script>
+    <style>
+        .article-container {
+            max-width: 860px;
+            margin: 48px auto;
+            padding: 0 20px;
+        }
+        .article-header {
+            margin-bottom: 32px;
+        }
+        .article-cta {
+            margin: 40px 0 8px;
+            padding: 28px;
+            border-radius: 14px;
+            background: #EEF7FD;
+            border: 1px solid #DCE6EE;
+        }
+        .article-cta h2 { margin: 0 0 8px; font-size: 1.4rem; line-height: 1.25; color: #0B0F14; }
+        .article-cta p { margin: 0 0 16px; color: #5B6674; line-height: 1.6; }
+        .article-cta-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 12px; }
+        .article-cta-secondary { color: #255DB8; font-weight: 700; }
+        .article-cta .article-cta-fine { margin: 0; font-size: 0.88rem; }
+        .article-title {
+            font-size: clamp(2rem, 3vw, 2.9rem);
+            margin-bottom: 14px;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            color: #020617;
+        }
+        .article-meta {
+            color: #64748b;
+            font-size: 0.97rem;
+            font-weight: 500;
+        }
+        .article-featured-image {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            margin-bottom: 32px;
+        }
+        .article-content {
+            max-width: 72ch;
+            font-size: clamp(1.06rem, 1.2vw, 1.2rem);
+            line-height: 1.85;
+            color: #1f2937;
+        }
+        .article-content > *:first-child {
+            margin-top: 0;
+        }
+        .article-content > *:last-child {
+            margin-bottom: 0;
+        }
+        .article-content h2 {
+            margin-top: 2.1em;
+            margin-bottom: 0.8em;
+            line-height: 1.25;
+            letter-spacing: -0.01em;
+            color: #020617;
+        }
+        .article-content h3 {
+            margin-top: 1.7em;
+            margin-bottom: 0.65em;
+            line-height: 1.3;
+            letter-spacing: -0.005em;
+            color: #1e293b;
+        }
+        .article-content h4 {
+            margin-top: 1.4em;
+            margin-bottom: 0.55em;
+            line-height: 1.35;
+            color: #334155;
+        }
+        .article-content p {
+            margin: 0 0 1.3em;
+        }
+        .article-content ul,
+        .article-content ol {
+            margin: 0 0 1.3em 1.35em;
+            padding: 0;
+        }
+        .article-content li {
+            margin-bottom: 0.45em;
+        }
+        .article-content strong {
+            color: #0B0F14;
+        }
+        .article-content a {
+            color: #255DB8;
+            text-decoration-thickness: 0.08em;
+            text-underline-offset: 0.16em;
+        }
+        .article-content blockquote {
+            margin: 0 0 1.5em;
+            padding: 0.9em 1.1em;
+            border-left: 4px solid #94a3b8;
+            color: #334155;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+        .article-content pre {
+            overflow-x: auto;
+            padding: 14px;
+            border-radius: 8px;
+            background: #0B0F14;
+            color: #e2e8f0;
+            margin-bottom: 1.5em;
+            font-size: 0.93em;
+            line-height: 1.6;
+        }
+        .article-content code {
+            font-family: Consolas, "SFMono-Regular", Menlo, Monaco, monospace;
+            font-size: 0.95em;
+            background: #f1f5f9;
+            padding: 0.12em 0.35em;
+            border-radius: 4px;
+        }
+        .article-content pre code {
+            background: transparent;
+            padding: 0;
+        }
+        .article-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.5em;
+            display: block;
+            overflow-x: auto;
+        }
+        .article-content th,
+        .article-content td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .article-content th {
+            background: #f8fafc;
+            color: #0B0F14;
+        }
+        .article-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin: 0.6em 0 1.3em;
+        }
+        .article-content hr {
+            border: none;
+            border-top: 1px solid #e2e8f0;
+            margin: 2em 0;
+        }
+        .article-content figure {
+            margin: 0 0 1.5em;
+        }
+        .article-content figcaption {
+            color: #64748b;
+            font-size: 0.92em;
+            margin-top: 0.55em;
+        }
+        .article-loading {
+            text-align: center;
+            padding: 40px;
+            color: #64748b;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #2F6FD6;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .share-row {
+            display: flex;
+            gap: 12px;
+            margin: 24px 0;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .share-row.top-share {
+            margin-top: 16px;
+            margin-bottom: 0;
+        }
+        .share-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-decoration: none;
+            color: #334155;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .share-button:hover {
+            background: #e2e8f0;
+            color: #0B0F14;
+            border-color: #cbd5e1;
+            text-decoration: none;
+        }
+        .share-button svg {
+            width: 16px;
+            height: 16px;
+            margin-right: 8px;
+            fill: currentColor;
+        }
+        @media (max-width: 768px) {
+            .article-container {
+                margin: 28px auto;
+                padding: 0 16px;
+            }
+            .article-header {
+                margin-bottom: 24px;
+            }
+            .article-content {
+                font-size: 1.04rem;
+                line-height: 1.75;
+            }
+            .article-content table {
+                font-size: 0.93rem;
+            }
+            .article-content pre {
+                padding: 12px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/brand.css?v=20261111-pop2">
+
+    <link rel="canonical" href="https://heyjunior.ai/blog/automate-social-selling-linkedin/">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://heyjunior.ai/blog/automate-social-selling-linkedin/">
+    <meta property="og:title" content="How to Automate Social Selling on LinkedIn Without Turning Your Pipeline Into Inbox Spam">
+    <meta property="og:description" content="Learn how to automate social selling on LinkedIn safely. Discover buying signals, automate thoughtful commenting, and build pipeline without spammy cold DMs.">
+    <meta property="og:image" content="https://assets.bevisible.app/featured-images/j57a8sygh40209nqzjhdpgns118k0feh/how-to-automate-social-selling-on-linkedin-without-1797871679970-5k0j2w.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://heyjunior.ai/blog/automate-social-selling-linkedin/">
+    <meta name="twitter:title" content="How to Automate Social Selling on LinkedIn Without Turning Your Pipeline Into Inbox Spam">
+    <meta name="twitter:description" content="Learn how to automate social selling on LinkedIn safely. Discover buying signals, automate thoughtful commenting, and build pipeline without spammy cold DMs.">
+    <meta name="twitter:image" content="https://assets.bevisible.app/featured-images/j57a8sygh40209nqzjhdpgns118k0feh/how-to-automate-social-selling-on-linkedin-without-1797871679970-5k0j2w.png">
+    
+</head>
+<body data-page="article" class="i18n-ready">
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="../../index.html"><img src="../../images/junior-logo.png" alt="Junior Logo" class="logo-img"></a>
+            </div>
+            <button class="mobile-menu-toggle" aria-label="Toggle mobile menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <div class="nav-group">
+                    <li><a href="index.html#use-cases">Use Cases</a></li>
+                    <li><a href="index.html#features">Features</a></li>
+                    <li><a href="../../why-commenting-works.html">Why Commenting Works</a></li>
+                    <li><a href="../../blog.html">Blog</a></li>
+                    <li><a href="../../try-it.html">Try It</a></li>
+                    <li><a href="help.html">Help</a></li>
+                </div>
+                <div class="nav-actions">
+                    <li><a href="register.html?src=article-nav&amp;audience=company&amp;identity=personal" class="cta-button" id="article-nav-trial">Start free trial</a></li>
+                    <li><a href="portal.html" class="nav-login-link">Login</a></li>
+                </div>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="article-container" style="padding-top: 120px;">
+        <a href="../../blog.html" class="back-link">← Back to Blog</a>
+        
+        <div id="article-content">
+            <div class="article-loading">Loading article...</div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Junior. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        window.__INITIAL_ARTICLE_DATA__ = {"id": 200, "slug": "automate-social-selling-linkedin", "title": "How to Automate Social Selling on LinkedIn Without Turning Your Pipeline Into Inbox Spam", "excerpt": "Learn how to automate social selling on LinkedIn safely. Discover buying signals, automate thoughtful commenting, and build pipeline without spammy cold DMs.", "featured_image_url": "https://assets.bevisible.app/featured-images/j57a8sygh40209nqzjhdpgns118k0feh/how-to-automate-social-selling-on-linkedin-without-1797871679970-5k0j2w.png", "published_at": "2026-12-24T16:45:00+00:00", "content": "# How to Automate Social Selling on LinkedIn Without Turning Your Pipeline Into Inbox Spam\n\nMost teams who try to automate LinkedIn social selling build a cold outreach machine by mistake. They buy a cloud scraper, load a few thousand job titles into a sequence, fire off automated connection requests with a templated note, and follow up with three automated direct messages. Within two weeks, acceptance rates drop, prospects mute the inbox thread, and the account picks up a warning banner.\n\nThat failure happens because cold DM blasts are not social selling. Real social selling relies on timing, visible context, and earned familiarity before a private pitch ever happens. When you automate the wrong layer (pushing unsolicited pitches into crowded inboxes), you scale the exact behavior buyers already ignore. When you automate the *supporting* layers instead (finding relevant conversations, tracking account signals, and drafting context-aware replies in your own voice), you remove the manual grind while keeping every public interaction believable.\n\nWhether you are a founder building pipeline, a sales rep working an enterprise territory, an agency managing client visibility, or a job seeker trying to reach hiring managers directly, learning **how to automate social selling on LinkedIn** requires separating what software should do from what a human must own.\n\n## What Automating Social Selling on LinkedIn Actually Means\n\n[LinkedIn's sales automation guidance](https://www.linkedin.com/top-content/sales/sales-automation-tools-to-consider/social-media-sales-automation/) defines social media sales automation as using technology to streamline and personalize sales activities across platforms like LinkedIn. Notice the pairing of *streamline* and *personalize*. Automation is meant to strip away repetitive search, list maintenance, and blank-page drafting so you can spend your limited attention on high-intent buyers and genuine conversations.\n\nPractitioners often confuse two very different workflows under the same label: automated outbound sequences and automated social selling. Automated outbound treats LinkedIn like an email server, pushing volume through private messages. Automated social selling treats LinkedIn like a public room where prospects already share their priorities, objections, and hiring needs in broad daylight.\n\n| Dimension | Traditional Cold Automation | Engagement-First Social Selling Automation |\n| :--- | :--- | :--- |\n| Primary channel | Private inbox (connection notes and DM drips) | Public feed (targeted posts and comment threads) |\n| Trigger for outreach | Static list criteria (title, company size, geography) | Live behavioral signals (posts, discussions, role shifts) |\n| Buyer experience | Unsolicited pitch in an already crowded inbox | Context-aware contribution on a topic they raised |\n| Account safety profile | Higher risk due to bulk connection bursts and cloud sessions | Lower risk when paced naturally and executed locally |\n| Human involvement | Minimal until a prospect replies angrily or books | Active review and final judgment before or at handoff |\n\nThere is a contrarian reality here that most outreach playbooks miss: automating DMs first usually lowers your conversion ceiling, while automating pre-DM visibility raises it. Once a prospect dismisses a templated connection pitch, you have burned that first impression permanently. By contrast, if that same prospect sees thoughtful, relevant comments from you under two or three of their posts before you ever send a message, your name already carries context when you show up in their notifications.\n\n## The 4-Layer Framework for Automating Social Selling on LinkedIn\n\nTo make automation reliable across teams, agencies, or solo operators, you need a clear boundary between machine speed and human judgment. The most durable systems separate LinkedIn social selling into four distinct layers: **Signal Capture**, **Context Aggregation**, **Voice-Matched Engagement**, and **Human Handoff**.\n\n![Four-layer framework diagram showing signal capture, context aggregation, voice engagement, and human handoff for LinkedIn.](https://assets.bevisible.app/inline-images/j57a8sygh40209nqzjhdpgns118k0feh/inline-1-1797871642207-hlrwo7.png)\nEach layer handles a specific bottleneck without letting software impersonate your judgment in sensitive moments.\n\n| Framework Layer | Core Objective | Safe to Automate | Keep Human-Led |\n| :--- | :--- | :--- | :--- |\n| 1. Signal Capture | Find active prospects and relevant threads | List filtering, feed monitoring, post discovery | Defining ICP triggers and disqualifiers |\n| 2. Context Aggregation | Understand why a prospect cares right now | Summarizing post themes, profile roles, bio fit | Interpreting political nuance or deal sensitivity |\n| 3. Voice-Matched Engagement | Show up in public discussions consistently | Context-aware reply drafts and post scheduling | Final tone check, lived examples, sharp opinions |\n| 4. Human Handoff | Move warm attention into private pipeline | Notification routing and CRM activity logging | Sending bespoke DMs and running discovery calls |\n\nTrying to automate Layer 4 with rigid multi-step scripts is where most programs break down. Automating Layers 1 through 3 gets you in front of the right people every day in a fraction of the time, so Layer 4 feels natural when a conversation opens.\n\n## Step 1: Automate Prospect Discovery and Buying-Signal Lists\n\nManual prospecting on LinkedIn eats hours because standard feeds reward whoever shouts loudest, not whoever matches your buyer profile. If you open your home feed without filters, you end up reading viral career announcements instead of posts from your target accounts.\n\nStart by automating who enters your daily field of view. Build tight, signal-driven lists rather than massive static databases. A focused rep, founder, or job seeker usually gets better results tracking 50 to 150 active people or target accounts closely than loading 4,000 profiles they will never genuinely read.\n\n### Filter for Activity, Not Just Job Titles\n\nStandard prospecting filters (job title, headcount, industry, and geography) tell you who *could* buy or hire, not who is actually paying attention on LinkedIn this week. A VP of Operations who last posted nine months ago will not notice your social selling efforts in the feed.\n\nWhen you build target lists, segment them into two buckets:\n\n1. **Active creators in your ICP**: Prospects, hiring managers, or target buyers who post at least twice a month or comment regularly on industry threads.\n2. **Ecosystem hubs**: Analysts, niche newsletter writers, community operators, and peer executives whose comment sections attract your silent buyers.\n\nThat second bucket solves a common edge case. Many senior enterprise buyers rarely publish posts of their own, yet they read and reply inside threads started by trusted peers in their niche. Monitoring those ecosystem hubs lets you appear directly in front of lurkers without waiting for them to publish.\n\n### Set Trigger Rules Around Real Changes\n\nBeyond static lists, automate alerts for changes that create natural openings for conversation. Useful triggers include:\n\n* **Role transitions and promotions**: New leaders in their first 90 days actively audit vendors, build teams, and talk publicly about priorities.\n* **Hiring surges in adjacent teams**: A company hiring three account executives or two data engineers is signaling operational friction you can speak to naturally.\n* **Topic-specific discussions**: Posts mentioning migrations, budget planning, compliance shifts, or tooling headaches tied directly to what you solve.\n\nIf you want a structured way to audit your pre-outreach list hygiene before turning on any tooling, review this [checklist for warming up outbound leads on LinkedIn](https://www.heyjunior.ai/blog/warm-up-outbound-leads-linkedin-checklist). Getting the input list right prevents every downstream workflow from wasting daily interaction budget on the wrong accounts.\n\n## Step 2: Automate Warm-Up Engagement Through Strategic Commenting\n\nOnce your signal layer surfaces relevant posts, the highest-leverage move on LinkedIn is strategic commenting. Inboxes are saturated with automated pitches, and connection requests from strangers face rising skepticism. Public comment sections sit wide open by comparison, and the author of a post receives a direct notification whenever someone leaves a thoughtful reply.\n\nBetter still, a great comment does double duty. It signals relevance to the post author while simultaneously putting your name, headline, and perspective in front of everyone else reading that thread. Over a few weeks, consistent public visibility builds familiarity faster than a single cold message ever could. For a deeper operational breakdown of how public replies convert into meetings, see this [framework for building pipeline using LinkedIn comments](https://www.heyjunior.ai/blog/build-pipeline-linkedin-comments).\n\n![Comparison diagram showing cold direct message fatigue versus an engagement-first LinkedIn commenting workflow.](https://assets.bevisible.app/inline-images/j57a8sygh40209nqzjhdpgns118k0feh/inline-2-1797871649530-8u8mnp.png)\n### Replace Generic Compliments With Context-Aware Drafts\n\nMost automated engagement tools fail because they leave robotic one-liners like \"Great insights, thanks for sharing!\" or obvious AI summaries that restate the author's third paragraph. Buyers spot synthetic flattery in half a second, and leaving empty comments actually damages your credibility.\n\nModern commenting automation takes a different path. Instead of blasting pre-written templates across random hashtags, tools like [Junior](https://www.heyjunior.ai/) find relevant discussions on LinkedIn and draft context-aware, human-sounding replies grounded in both the specific post and your unique bio and goals. Because the draft reflects what you actually work on and why you care about the topic, you start from a relevant observation rather than a blank cursor or a generic compliment.\n\nEven with strong AI drafting, keep a crisp quality filter before anything goes live. Every comment you publish should do at least one of four things:\n\n* **Add a missing constraint**: Acknowledge the author's point and name one edge case where it breaks down in practice.\n* **Share a micro-observation**: Offer a concise pattern you have seen in your own role without turning the reply into a self-promotional essay.\n* **Ask a sharp follow-up question**: Prompt the author to clarify a trade-off, which often triggers a back-and-forth reply in the thread.\n* **Connect two relevant ideas**: Bridge the post's argument to a practical operational detail peers in the comments are wrestling with.\n\nIf you are comparing platforms to handle voice calibration, you can walk through this [evaluation checklist for replying to LinkedIn posts in your voice](https://www.heyjunior.ai/blog/automated-ways-to-reply-to-linkedin-posts-in-my-voice-evaluation-checklist) and check the guardrails inside this [guide to using AI for authentic LinkedIn engagement](https://www.heyjunior.ai/blog/ai-linkedin-engagement-evaluation-checklist).\n\n### Calibrate Cadence and Daily Volume\n\nMore volume does not equal more trust. Leaving 80 shallow comments a day across unrelated niches looks automated to both LinkedIn's systems and human observers. Leaving 10 to 20 well-targeted comments across active ICP threads builds recognizable presence in a specific market.\n\nA practical daily rhythm takes 15 to 25 minutes when discovery and first-draft generation are automated:\n\n1. Open your queue of newly surfaced ICP and ecosystem posts.\n2. Skip threads that already have hundreds of generic replies unless you are replying directly to a specific buyer's sub-comment.\n3. Review the AI-drafted reply, tighten phrasing so it sounds like how you speak on a call, and cut any filler adjectives.\n4. Publish across 10 to 15 high-relevance posts, spacing activity naturally rather than dumping every reply in a two-minute burst.\n\nAs [practitioner breakdowns of LinkedIn social selling SOPs](https://www.youtube.com/watch?v=MEZGJx1QjpE) emphasize, consistency beats clever tricks. Showing up reliably inside the right conversations compounds over weeks because prospects begin recognizing your face and point of view before any outreach occurs.\n\n## Step 3: Automate Content Workflows Without Sounding Synthetic\n\nCommenting puts you in front of someone else's audience; publishing posts gives prospects something substantial to inspect when they click your profile. Yet many professionals burn out trying to write original posts five days a week from scratch.\n\nYou can automate significant parts of your content pipeline without outsourcing your brain to a generic prompt. Tutorials on [automating LinkedIn posts with AI workflows](https://www.youtube.com/watch?v=ap0MoOBmim8) show how teams connect research notes, transcripts, and structured templates to draft and schedule posts efficiently. The secret to making automated drafting work is feeding the system *raw proprietary inputs* rather than asking an AI model to invent wisdom from thin air.\n\n### Run a Comment-to-Post Loop\n\nOne of the best ways to automate content ideation requires almost no brainstorming. Every week, pull the three or four comment threads where your reply sparked genuine debate or follow-up questions. Those threads already proved that buyers care about the tension you raised.\n\nExpand each winning comment into a standalone post following a simple structure: state the common assumption you saw in the wild, explain the operational reality where that assumption fails, and share the alternative checklist or rule of thumb you use instead. Automation can pull your weekly comment activity, cluster recurring themes, and organize outlines so you spend your writing energy purely on sharpening the real-world nuance.\n\n### Schedule Distribution, Never Forced Virality\n\nScheduling tools save you from remembering to log in at fixed morning hours across time zones. What you should *avoid* automating is artificial engagement pods or reciprocal like-swapping rings. Pods distort your feed signals, train algorithms to show your posts to peers instead of buyers, and leave obvious clusters of irrelevant comments that signal desperation to attentive prospects.\n\n## Step 4: Build the Handoff From Public Engagement to Private Conversations\n\nAutomation gets you noticed; thoughtful human judgment turns attention into pipeline, client retainers, or interviews. The most common mistake teams make after automating engagement is waiting too long to move into a direct message, or jumping into a pitch the instant a prospect clicks \"Like.\"\n\nEstablish clear transition triggers that tell you when a prospect has moved from cold stranger to warm acquaintance:\n\n* **Two-way thread engagement**: The prospect replied thoughtfully to your comment, or you exchanged two replies inside someone else's discussion.\n* **Reciprocal visibility**: The prospect viewed your profile within 48 hours of your comment or accepted a connection request without prompting.\n* **Repeated overlap**: You have contributed meaningfully on three of their posts over two to three weeks, creating clear name recognition.\n\nWhen one of these triggers fires, handle the private handoff personally. Reference the exact thread where you interacted, avoid attaching a calendar link on message one, and lead with relevance instead of a product demo request. For example, if a VP of Engineering spent a post debating onboarding speed for remote hires and you exchanged two comments on tooling bottlenecks, your DM simply continues that thought with a relevant observation or a low-friction question.\n\n### What This Looks Like in a Real Daily Workflow\n\nConsider how an independent B2B consultant or sales rep shifts from cold inbox fatigue to a sustainable daily routine. Previously, they spent 45 minutes every morning scraping Sales Navigator lists and tweaking cold InMail templates that hovered below a single-digit reply rate. Prospects rarely recognized their name, and half their week went into writing messages nobody read.\n\nAfter rebuilding around the four-layer framework, their morning routine drops to 20 minutes. Overnight, local discovery surfaces six recent posts from target directors and two active discussions hosted by industry analysts where those directors frequently comment. Each post comes paired with a draft reply tailored to the consultant's actual case experience and positioning bio.\n\nThe consultant spends 12 minutes reviewing the batch, discarding two threads that feel off-topic, sharpening four drafts with concrete operational details, and adding a quick follow-up question to a hiring manager's post about cross-functional handoffs. Later that afternoon, two prospects reply directly in the comments, and one views their profile and sends a connection request. That evening, the consultant sends one short, human DM picking up the exact thread they discussed publicly. Two messages later, they have a 20-minute exploratory conversation on the calendar without sending a single unsolicited pitch deck.\n\nSales teams standardizing this workflow across reps can compare tool capabilities using this [evaluation checklist for sales reps automating LinkedIn comments](https://www.heyjunior.ai/blog/automate-linkedin-comments-evaluation-checklist), while solo executives can adapt the cadence with this [guide on how founders can use LinkedIn comments to build pipeline](https://www.heyjunior.ai/blog/how-founders-use-linkedin-comments-build-pipeline).\n\n## Account Safety, Architecture, and Compliance Guardrails\n\nAny serious discussion of LinkedIn automation has to address account safety squarely. LinkedIn actively detects unnatural behavior patterns because bulk spam degrades the platform for paying advertisers and active professionals alike.\n\nMost account restrictions stem from two architectural mistakes: running sessions through suspicious cloud infrastructure and ignoring human pacing limits.\n\n![Technical comparison diagram of cloud server automation versus local machine execution for LinkedIn account safety.](https://assets.bevisible.app/inline-images/j57a8sygh40209nqzjhdpgns118k0feh/inline-3-1797871646308-5jftda.png)\n### Local Execution vs. Cloud-Based Connection Tools\n\nTraditional cloud-based automation tools log into your LinkedIn account from remote data-center servers. Even when those providers assign sticky proxies, their technical footprint often looks distinct from your normal daily browser habits: logins occurring from unfamiliar IP ranges, concurrent sessions when you open LinkedIn on your laptop, and rigid intervals executing actions in the background while you sleep.\n\nLocal execution flips that model. Unlike cloud-based connection tools, [Junior](https://www.heyjunior.ai/) runs directly on the user's machine to protect account safety and uses natural interaction patterns. Because activity originates from your own device and mirrors normal working hours and human pacing, you eliminate the risky server-side session anomalies that commonly trip automated security flags.\n\n### Pacing Rules and Multi-Account Hygiene\n\nEven with safe local architecture, behavior matters. Follow practical operational guardrails to protect every profile you touch:\n\n* **Ramp volume gradually**: Never take a quiet profile from zero daily comments to 30 automated actions overnight. Start with 5 to 8 targeted interactions a day for the first week and scale steadily.\n* **Keep human approval in the loop**: Reviewing drafts before posting prevents awkward mistakes on sensitive topics (such as layoffs, mourning posts, or controversial news) where an automated reply would look tone-deaf.\n* **Avoid simultaneous overlapping tools**: Running a cloud scraper, a separate DM sequencer, and a commenting tool on the same profile creates erratic activity spikes. Consolidate your workflow cleanly.\n\nLead generation agencies and fractional consultants managing visibility for multiple executives face extra complexity here, since one careless sequence can jeopardize a client's personal brand. Review dedicated operational safeguards in these guides on [safe LinkedIn automation for managing multiple client accounts](https://www.heyjunior.ai/blog/safe-linkedin-automation-multiple-client-accounts-checklist), [tools to manage LinkedIn commenting for multiple clients](https://www.heyjunior.ai/blog/tools-manage-linkedin-commenting-multiple-clients), and [LinkedIn tools for lead gen agencies](https://www.heyjunior.ai/blog/linkedin-tools-lead-gen-agencies-evaluation-checklist).\n\n## Adapting Your Automated Social Selling Stack by Role\n\nWhile the four-layer framework holds across the board, different roles optimize for different outcomes, daily budgets, and handoff moments.\n\n### Sales Teams and SDRs\n\nFor outbound sales teams, social selling automation works best as a warm-up engine paired with CRM discipline rather than a standalone channel. As [SDR social selling workflows](https://www.youtube.com/watch?v=-yNoCeiqcII&t=16) and [proven SDR prospecting breakdowns](https://www.youtube.com/watch?v=_B8GPjImx5c) highlight, reps stand out when they tie outreach directly to buyer relevance rather than repeating identical scripts.\n\nAutomate list syncing between target account tiers and your comment discovery feed so reps see posts from open pipeline opportunities and Tier-1 prospects first thing each morning. Log meaningful public exchanges alongside email and call touches so account executives have full context before joining a call.\n\n### Founders and Consultants\n\nFounders rarely have two hours a day to scroll feeds, yet buyer trust often hinges on hearing directly from the person behind the product or advisory practice. Automate post discovery around your three core problem areas and calibrate reply drafts around your authentic point of view. Fifteen focused minutes a day keeps founders visible across key investor, partner, and buyer circles without pulling them out of product or delivery work.\n\n### Lead Generation Agencies\n\nAgencies selling LinkedIn growth face a dual challenge: capturing voice nuance across diverse clients and maintaining strict account safety. Automate topic discovery per client ICP, maintain separate bio and goal profiles for each executive so drafts never blend voices, and route final approvals through lightweight client review queues when dealing with regulated industries like fintech or healthcare.\n\n### Job Seekers\n\nJob seekers rarely realize how well social selling principles translate to landing interviews. Instead of only submitting resumes into applicant tracking systems alongside hundreds of other candidates, build a target list of 30 hiring managers, department heads, and future teammates at companies you want to join.\n\nUse automated discovery to catch their posts on team challenges, product launches, or hiring priorities. Leave concise, knowledgeable comments that demonstrate how you think about their exact problems. When you later send a tailored message mentioning a role or asking for a brief chat, your name already carries credibility that a cold PDF resume cannot match.\n\n## How to Measure Automated Social Selling Beyond Vanity Metrics\n\nIf you judge your social selling automation by total likes received or raw connection count, you will optimize for noise. Engagement pods and vague inspirational quotes generate plenty of likes while producing zero revenue or interviews.\n\nTrack leading and lagging indicators that actually connect public visibility to conversations:\n\n1. **Author reply rate**: How often does the post author reply directly to your comment or like it with a follow-up note? Rising reply rates confirm your drafts sound authentic and relevant.\n2. **ICP profile views**: Are people matching your target buyer or hiring profile clicking through from comments to inspect your page within 48 hours?\n3. **Inbound connection velocity**: How many prospects send *you* a connection request after seeing you in industry comment threads?\n4. **Comment-to-DM conversion rate**: When you move a warmed prospect to a private message, what percentage responds constructively compared to cold outreach benchmarks?\n5. **Pipeline, client conversations, or interviews sourced**: Tag opportunities where first meaningful touch occurred via public engagement so leadership sees true attribution.\n\nFor a deeper measurement structure, inspect this [evaluation checklist for tracking LinkedIn commenting performance](https://www.heyjunior.ai/blog/tools-track-linkedin-commenting-performance-2).\n\n## Common Failure Modes and Edge Cases When Automating LinkedIn\n\nEven well-designed workflows stumble when teams overlook predictable edge cases. Watch for these four traps before scaling your setup.\n\n### Failure Mode 1: Letting AI Sound Like a Textbook\n\nIf every drafted comment opens with \"Great breakdown! It's so important to remember that...\" your audience will tune you out immediately. Strip away generic openers, vary sentence length, and anchor your bio configuration in specific opinions, industry jargon used naturally, and real constraints you deal with daily.\n\n### Failure Mode 2: Engaging Dead Threads or Irrelevant Virality\n\nAutomating engagement purely around broad keywords often pulls you into mega-viral posts with 900 comments where your reply gets buried in seconds, or into engagement loops among fellow marketers who will never buy from you. Filter tightly for mid-sized, substantive posts from real operators where a thoughtful comment sits near the top of the thread.\n\n### Failure Mode 3: Automating Visibility Before Fixing Your Profile\n\nStrategic commenting drives profile clicks. If a buyer clicks your name and lands on a vague headline, an outdated banner, and an About section written like an internal HR bio, that earned attention evaporates. Before scaling automation, make sure your headline states clearly who you help and what outcome you drive, and pin one or two genuinely useful posts in your Featured section.\n\n### Failure Mode 4: Ignoring Silent Buying Committees\n\nIn mid-market and enterprise sales, the champion who posts every day is not always the economic buyer signing the contract. When your key decision-maker never publishes content, direct your automated discovery toward their peers, direct reports, and trusted industry commentators, then coordinate warm multi-threading once you establish rapport inside the account.\n\n## Frequently Asked Questions About Automating Social Selling on LinkedIn\n\n### Is it safe to automate social selling on LinkedIn?\n\nIt is safe when you prioritize account-friendly architecture and human-paced habits over high-volume scraping and spam. Using tools that run locally on your machine with natural interaction patterns, capping daily engagement at realistic levels, and avoiding automated bulk connection blasts sharply reduces risk compared to cloud-based outbound sequencers.\n\n### Which parts of LinkedIn social selling should stay manual?\n\nKeep final judgment on sensitive topics, custom direct messages after a thread warms up, and relationship building after a meeting is booked completely manual. Automation excels at finding relevant discussions, organizing signals, and generating context-aware first drafts; humans excel at reading nuance, closing loops, and earning deep trust.\n\n### How long does automated social selling take to generate pipeline or interviews?\n\nPublic engagement compounds rather than converting instantaneously on day one. Most professionals see an uptick in author replies and ICP profile views within the first two weeks of consistent commenting, with warm DM conversations, discovery calls, or interview referrals typically emerging between weeks three and six as name recognition builds across target accounts.\n\n## Your 7-Day Implementation Plan\n\nYou do not need a complex tech stack to get started cleanly. During days one and two, tighten your LinkedIn profile positioning and build a focused list of 50 to 100 active target prospects, hiring managers, and niche industry hubs. On days three and four, set up local, voice-calibrated discovery and drafting so you can review and publish 8 to 10 genuinely helpful comments a day in under 20 minutes. From day five through day seven, track who replies, monitor ICP profile views, and initiate your first personal, thread-referenced private messages. Keep the machine focused on discovery and context, keep your voice unmistakably human, and let public relevance open the doors that cold inboxes keep shut.", "created_at": "2026-12-24T16:49:22.441925+00:00", "updated_at": "2026-12-24T16:49:22.441931+00:00"};
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+    <script>
+        function looksLikeHtml(content) {
+            return /<\/?[a-z][\s\S]*>/i.test(content);
+        }
+
+        function escapeHtml(content) {
+            return content
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatPlainText(content) {
+            return content
+                .split(/\n{2,}/)
+                .map(paragraph => `<p>${escapeHtml(paragraph).replace(/\n/g, '<br>')}</p>`)
+                .join('');
+        }
+
+        // The page header already renders the title, so drop a leading H1 the CMS repeats in the body.
+        function stripLeadingTitle(content) {
+            if (looksLikeHtml(content)) {
+                return content.replace(/^\s*<h1\b[^>]*>[\s\S]*?<\/h1>\s*/i, '');
+            }
+            return content.replace(/^\s*#\s+[^\n]*\n+/, '');
+        }
+
+        function renderArticleBody(rawContent) {
+            const content = stripLeadingTitle((rawContent || '').trim()).trim();
+            if (!content) {
+                return '<p>This article has no content yet.</p>';
+            }
+
+            if (looksLikeHtml(content)) {
+                if (window.DOMPurify) {
+                    return window.DOMPurify.sanitize(content);
+                }
+                return content;
+            }
+
+            if (window.marked) {
+                const markdownHtml = window.marked.parse(content, {
+                    gfm: true,
+                    breaks: true,
+                    mangle: false,
+                    headerIds: true
+                });
+                if (window.DOMPurify) {
+                    return window.DOMPurify.sanitize(markdownHtml);
+                }
+                return markdownHtml;
+            }
+
+            return formatPlainText(content);
+        }
+
+        function createShareButtons(url, title, position) {
+            const encodedUrl = encodeURIComponent(url);
+            const encodedTitle = encodeURIComponent(title);
+            
+            const buttons = [
+                {
+                    name: 'LinkedIn',
+                    url: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
+                    icon: '<svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>'
+                },
+                {
+                    name: 'X',
+                    url: `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`,
+                    icon: '<svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>'
+                },
+                {
+                    name: 'Facebook',
+                    url: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
+                    icon: '<svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>'
+                },
+                {
+                    name: 'WhatsApp',
+                    url: `https://api.whatsapp.com/send?text=${encodedTitle}%20${encodedUrl}`,
+                    icon: '<svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>'
+                },
+                {
+                    name: 'Reddit',
+                    url: `https://reddit.com/submit?url=${encodedUrl}&title=${encodedTitle}`,
+                    icon: '<svg viewBox="0 0 24 24"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.688-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/></svg>'
+                },
+                {
+                    name: 'Email',
+                    url: `mailto:?subject=${encodedTitle}&body=${encodedUrl}`,
+                    icon: '<svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>'
+                }
+            ];
+
+            let html = `<div class="share-row ${position === 'top' ? 'top-share' : ''}">`;
+            
+            buttons.forEach(btn => {
+                html += `<a href="${btn.url}" target="_blank" rel="noopener noreferrer" class="share-button" data-cta="share-${position}-${btn.name.toLowerCase()}">
+                    ${btn.icon} ${btn.name}
+                </a>`;
+            });
+
+            html += `<button class="share-button" onclick="navigator.clipboard.writeText('${url.replace(/'/g, "\\'")}'); alert('Link copied to clipboard!');" data-cta="share-${position}-copy">
+                <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg> Copy Link
+            </button>`;
+
+            if (navigator.share) {
+                html += `<button class="share-button" onclick="navigator.share({title: '${title.replace(/'/g, "\\'")}', url: '${url.replace(/'/g, "\\'")}'}).catch(console.error);" data-cta="share-${position}-native">
+                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg> Share
+                </button>`;
+            }
+
+            html += `</div>`;
+            return html;
+        }
+
+        document.addEventListener('DOMContentLoaded', async function() {
+            const container = document.getElementById('article-content');
+            
+            try {
+                let post;
+                
+                // If we have injected data (static page), use it directly
+                if (window.__INITIAL_ARTICLE_DATA__) {
+                    post = window.__INITIAL_ARTICLE_DATA__;
+                } else {
+                    // Otherwise, we are on the dynamic route, fetch from API
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const slug = urlParams.get('slug');
+                    
+                    if (!slug) {
+                        throw new Error('Article not found.');
+                    }
+                    
+                    // Redirect to the new static URL format
+                    window.location.replace(`/blog/${slug}/`);
+                    return;
+                }
+                
+                document.title = `${post.title} - Junior`;
+                
+                const date = new Date(post.published_at).toLocaleDateString();
+                const assetRoot = window.__INITIAL_ARTICLE_DATA__ ? '../../' : '';
+                const ctaSrc = 'blog-' + String(post.slug || 'article').replace(/[^a-z0-9-]/gi, '').slice(0, 60);
+                const isJobSeekerPost = /(job|recruit|hiring|career|resume|interview|candidate|applicant|sonara)/i
+                    .test((post.slug || '') + ' ' + (post.title || ''));
+                const tryItHref = assetRoot + 'try-it.html?goal=' + (isJobSeekerPost ? 'jobs' : 'sales') + '&src=' + encodeURIComponent(ctaSrc);
+                const trialHref = isJobSeekerPost
+                    ? assetRoot + 'register.html?src=' + encodeURIComponent(ctaSrc) + '&audience=jobseeker&identity=personal'
+                    : assetRoot + 'register.html?plan=enterprise&src=' + encodeURIComponent(ctaSrc) + '&audience=company&identity=company';
+                const navTrial = document.getElementById('article-nav-trial');
+                if (navTrial && isJobSeekerPost) {
+                    navTrial.href = assetRoot + 'register.html?src=article-nav&audience=jobseeker&identity=personal';
+                }
+                
+                const safeTitle = escapeHtml(post.title || '');
+                let html = `
+                    <header class="article-header">
+                        <h1 class="article-title">${safeTitle}</h1>
+                        <div class="article-meta">Published on ${date}</div>
+                    </header>
+                `;
+
+                const shareUrl = window.location.origin + window.location.pathname;
+                html += createShareButtons(shareUrl, post.title, 'top');
+                
+                if (post.featured_image_url) {
+                    html += `<img src="${escapeHtml(post.featured_image_url)}" alt="${safeTitle}" class="article-featured-image">`;
+                }
+                
+                html += `
+                    <div class="article-content">
+                        ${renderArticleBody(post.content)}
+                    </div>
+                    <aside class="article-cta" aria-label="Try Junior">
+                        <h2>${isJobSeekerPost ? 'See what Junior would say on a recruiter or hiring manager post' : 'See what Junior would say on a post from your market'}</h2>
+                        <p>${isJobSeekerPost ? 'Paste a real LinkedIn post and get the comment Junior would write for your job search. No login needed.' : 'Paste a real LinkedIn post and get the comment Junior would write for your business. No login needed.'}</p>
+                        <div class="article-cta-actions">
+                            <a href="${tryItHref}" class="primary-button" data-cta="article-cta-try-it">See a sample comment</a>
+                            <a href="${trialHref}" class="article-cta-secondary" data-cta="article-cta-trial">Start a 14-day free trial</a>
+                        </div>
+                        <p class="article-cta-fine">14 days free on every plan. Card required, $0 today, cancel anytime.</p>
+                    </aside>
+                `;
+                
+                html += createShareButtons(shareUrl, post.title, 'bottom');
+                
+                container.innerHTML = html;
+            } catch (err) {
+                container.innerHTML = `<p>${err.message}</p>`;
+                console.error(err);
+            }
+        });
+    </script>
+</body>
+</html>
