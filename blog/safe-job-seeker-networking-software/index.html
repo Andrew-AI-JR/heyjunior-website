@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn how Junior helps job seekers network safely on LinkedIn using local execution, bio-aligned public commenting, and warm conversations over cold DMs.">
+    <title>How Junior Helps Job Seekers Network Safely on LinkedIn - Junior</title>
+    <link rel="stylesheet" href="../../css/styles.css?v=20261005-cro">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script defer src="../../js/analytics.js?v=20261124-ref"></script>
+    <script src="../../js/api-config.js"></script>
+    <style>
+        .article-container {
+            max-width: 860px;
+            margin: 48px auto;
+            padding: 0 20px;
+        }
+        .article-header {
+            margin-bottom: 32px;
+        }
+        .article-cta {
+            margin: 40px 0 8px;
+            padding: 28px;
+            border-radius: 14px;
+            background: #EEF7FD;
+            border: 1px solid #DCE6EE;
+        }
+        .article-cta h2 { margin: 0 0 8px; font-size: 1.4rem; line-height: 1.25; color: #0B0F14; }
+        .article-cta p { margin: 0 0 16px; color: #5B6674; line-height: 1.6; }
+        .article-cta-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 12px; }
+        .article-cta-secondary { color: #255DB8; font-weight: 700; }
+        .article-cta .article-cta-fine { margin: 0; font-size: 0.88rem; }
+        .article-title {
+            font-size: clamp(2rem, 3vw, 2.9rem);
+            margin-bottom: 14px;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            color: #020617;
+        }
+        .article-meta {
+            color: #64748b;
+            font-size: 0.97rem;
+            font-weight: 500;
+        }
+        .article-featured-image {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            margin-bottom: 32px;
+        }
+        .article-content {
+            max-width: 72ch;
+            font-size: clamp(1.06rem, 1.2vw, 1.2rem);
+            line-height: 1.85;
+            color: #1f2937;
+        }
+        .article-content > *:first-child {
+            margin-top: 0;
+        }
+        .article-content > *:last-child {
+            margin-bottom: 0;
+        }
+        .article-content h2 {
+            margin-top: 2.1em;
+            margin-bottom: 0.8em;
+            line-height: 1.25;
+            letter-spacing: -0.01em;
+            color: #020617;
+        }
+        .article-content h3 {
+            margin-top: 1.7em;
+            margin-bottom: 0.65em;
+            line-height: 1.3;
+            letter-spacing: -0.005em;
+            color: #1e293b;
+        }
+        .article-content h4 {
+            margin-top: 1.4em;
+            margin-bottom: 0.55em;
+            line-height: 1.35;
+            color: #334155;
+        }
+        .article-content p {
+            margin: 0 0 1.3em;
+        }
+        .article-content ul,
+        .article-content ol {
+            margin: 0 0 1.3em 1.35em;
+            padding: 0;
+        }
+        .article-content li {
+            margin-bottom: 0.45em;
+        }
+        .article-content strong {
+            color: #0B0F14;
+        }
+        .article-content a {
+            color: #255DB8;
+            text-decoration-thickness: 0.08em;
+            text-underline-offset: 0.16em;
+        }
+        .article-content blockquote {
+            margin: 0 0 1.5em;
+            padding: 0.9em 1.1em;
+            border-left: 4px solid #94a3b8;
+            color: #334155;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+        .article-content pre {
+            overflow-x: auto;
+            padding: 14px;
+            border-radius: 8px;
+            background: #0B0F14;
+            color: #e2e8f0;
+            margin-bottom: 1.5em;
+            font-size: 0.93em;
+            line-height: 1.6;
+        }
+        .article-content code {
+            font-family: Consolas, "SFMono-Regular", Menlo, Monaco, monospace;
+            font-size: 0.95em;
+            background: #f1f5f9;
+            padding: 0.12em 0.35em;
+            border-radius: 4px;
+        }
+        .article-content pre code {
+            background: transparent;
+            padding: 0;
+        }
+        .article-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.5em;
+            display: block;
+            overflow-x: auto;
+        }
+        .article-content th,
+        .article-content td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .article-content th {
+            background: #f8fafc;
+            color: #0B0F14;
+        }
+        .article-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin: 0.6em 0 1.3em;
+        }
+        .article-content hr {
+            border: none;
+            border-top: 1px solid #e2e8f0;
+            margin: 2em 0;
+        }
+        .article-content figure {
+            margin: 0 0 1.5em;
+        }
+        .article-content figcaption {
+            color: #64748b;
+            font-size: 0.92em;
+            margin-top: 0.55em;
+        }
+        .article-loading {
+            text-align: center;
+            padding: 40px;
+            color: #64748b;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #2F6FD6;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .share-row {
+            display: flex;
+            gap: 12px;
+            margin: 24px 0;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .share-row.top-share {
+            margin-top: 16px;
+            margin-bottom: 0;
+        }
+        .share-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-decoration: none;
+            color: #334155;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .share-button:hover {
+            background: #e2e8f0;
+            color: #0B0F14;
+            border-color: #cbd5e1;
+            text-decoration: none;
+        }
+        .share-button svg {
+            width: 16px;
+            height: 16px;
+            margin-right: 8px;
+            fill: currentColor;
+        }
+        @media (max-width: 768px) {
+            .article-container {
+                margin: 28px auto;
+                padding: 0 16px;
+            }
+            .article-header {
+                margin-bottom: 24px;
+            }
+            .article-content {
+                font-size: 1.04rem;
+                line-height: 1.75;
+            }
+            .article-content table {
+                font-size: 0.93rem;
+            }
+            .article-content pre {
+                padding: 12px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/brand.css?v=20261111-pop2">
+
+    <link rel="canonical" href="https://heyjunior.ai/blog/safe-job-seeker-networking-software/">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://heyjunior.ai/blog/safe-job-seeker-networking-software/">
+    <meta property="og:title" content="How Junior Helps Job Seekers Network Safely on LinkedIn">
+    <meta property="og:description" content="Learn how Junior helps job seekers network safely on LinkedIn using local execution, bio-aligned public commenting, and warm conversations over cold DMs.">
+    <meta property="og:image" content="https://assets.bevisible.app/featured-images/j57a2mv6m98csxv7zhrct2t2nx8m47ej/how-junior-helps-job-seekers-network-safely-on-lin-1798132687678-4qjljg.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://heyjunior.ai/blog/safe-job-seeker-networking-software/">
+    <meta name="twitter:title" content="How Junior Helps Job Seekers Network Safely on LinkedIn">
+    <meta name="twitter:description" content="Learn how Junior helps job seekers network safely on LinkedIn using local execution, bio-aligned public commenting, and warm conversations over cold DMs.">
+    <meta name="twitter:image" content="https://assets.bevisible.app/featured-images/j57a2mv6m98csxv7zhrct2t2nx8m47ej/how-junior-helps-job-seekers-network-safely-on-lin-1798132687678-4qjljg.png">
+    
+</head>
+<body data-page="article" class="i18n-ready">
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="../../index.html"><img src="../../images/junior-logo.png" alt="Junior Logo" class="logo-img"></a>
+            </div>
+            <button class="mobile-menu-toggle" aria-label="Toggle mobile menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <div class="nav-group">
+                    <li><a href="index.html#use-cases">Use Cases</a></li>
+                    <li><a href="index.html#features">Features</a></li>
+                    <li><a href="../../why-commenting-works.html">Why Commenting Works</a></li>
+                    <li><a href="../../blog.html">Blog</a></li>
+                    <li><a href="../../try-it.html">Try It</a></li>
+                    <li><a href="help.html">Help</a></li>
+                </div>
+                <div class="nav-actions">
+                    <li><a href="register.html?src=article-nav&amp;audience=company&amp;identity=personal" class="cta-button" id="article-nav-trial">Start free trial</a></li>
+                    <li><a href="portal.html" class="nav-login-link">Login</a></li>
+                </div>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="article-container" style="padding-top: 120px;">
+        <a href="../../blog.html" class="back-link">← Back to Blog</a>
+        
+        <div id="article-content">
+            <div class="article-loading">Loading article...</div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Junior. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        window.__INITIAL_ARTICLE_DATA__ = {"id": 203, "slug": "safe-job-seeker-networking-software", "title": "How Junior Helps Job Seekers Network Safely on LinkedIn", "excerpt": "Learn how Junior helps job seekers network safely on LinkedIn using local execution, bio-aligned public commenting, and warm conversations over cold DMs.", "featured_image_url": "https://assets.bevisible.app/featured-images/j57a2mv6m98csxv7zhrct2t2nx8m47ej/how-junior-helps-job-seekers-network-safely-on-lin-1798132687678-4qjljg.png", "published_at": "2026-12-27T16:50:00+00:00", "content": "# How Junior Helps Job Seekers Network Safely on LinkedIn\n\nMost job seekers discover LinkedIn networking software right around week six of a stalled search. Applications into online portals have produced automated rejections or total silence, so the obvious next move feels like outbound volume. They search for a tool, load a list of recruiters and VPs, and schedule dozens of templated connection requests and cold direct messages.\n\nTwo things usually happen next. First, those messages land in crowded inboxes alongside hundreds of sales pitches, getting ignored or archived within seconds. Second, a cloud-based outreach tool running aggressive automated sequences from a remote server triggers a LinkedIn security checkpoint right in the middle of active interview rounds.\n\nFinding genuine job seeker networking software requires stepping away from high-volume sales playbooks. LinkedIn's own career tools, personal contact trackers, and outreach platforms all serve different slices of a search, yet most automation on the market was engineered for B2B sales teams willing to burn through prospect lists. [Junior](https://www.heyjunior.ai/) takes a different approach for job seekers: instead of firing off cold DMs from cloud servers, it runs locally on your machine, locates relevant public discussions, and drafts context-aware, human-sounding comments rooted in your unique bio and career goals so hiring managers notice your thinking before you ever message them.\n\n## What Software Helps Job Seekers Network on LinkedIn?\n\nWhen candidates look for software to help them network on LinkedIn, they usually run into a confusing mix of career subscriptions, recruiter databases, personal spreadsheets, and B2B sales sequencers. Each category solves a different bottleneck, and picking the wrong one creates unnecessary account risk or wasted effort.\n\n![Whiteboard diagram categorizing five types of LinkedIn networking tools by account risk and outreach method.](https://assets.bevisible.app/inline-images/j57a2mv6m98csxv7zhrct2t2nx8m47ej/inline-1-1798132652565-k8sywh.png)\nAt the foundation sits LinkedIn's native career upgrade. [LinkedIn Premium](https://premium.linkedin.com/) gives job seekers applicant insights, profile view visibility, InMail credits, and built-in writing prompts. It is completely safe because it lives inside LinkedIn's own ecosystem, though it does not solve the visibility problem on its own. Sending an InMail still places your pitch inside a busy executive's inbox, where cold outreach routinely goes unread.\n\nA second category consists of personal networking CRMs and contact trackers. Many candidates track hiring managers, alumni referrals, and follow-up dates in spreadsheets or lightweight trackers built specifically for job searches, such as community-built tools discussed in [job seeker networking tracker threads on Reddit](https://www.reddit.com/r/gighq_ai/comments/1uwiudb/i_built_a_tool_to_help_job_seekers_track_their/). These tools keep your outreach organized and prevent follow-ups from slipping through the cracks, though they are passive systems. They record conversations after they happen rather than helping you start them.\n\nA third category includes contact lookup tools and Chrome extensions originally built for recruiters and sourcers. As outlined in [recruiter LinkedIn tool comparisons](https://www.trykondo.com/blog/best-recruiter-linkedin-tools), utilities like ContactOut help locate verified direct email addresses and phone numbers, while inbox overlays add CRM tags inside LinkedIn messaging. Contact enrichment can be useful when you want to reach a startup founder outside LinkedIn, yet cold emailing a stranger carries the same inbox friction as a cold DM if they have never seen your name before.\n\nA fourth category covers multi-step outreach platforms designed primarily for sales teams and high-volume recruiting. Reviews of [LinkedIn outreach tools for recruiters](https://linkedinsider.blog/best-linkedin-tool-for-recruiters) highlight how cloud-based automation platforms run automated connection sequences, profile visits, and multi-touch DM follow-ups. While some agencies and recruiting desks rely on segmented outreach motions, using aggressive sales sequencers on a personal job-seeker profile introduces significant account safety and reputational downsides.\n\nThe fifth category is comment-first networking automation, represented by Junior. Rather than automating cold inbox sequences, Junior focuses on strategic post commenting. It surfaces active discussions in your target domain, drafts replies tailored to your background and job goals, and runs locally on your computer to protect your account while building public visibility.\n\n| Software Category | Primary Function | Account Safety Profile | Inbox Fatigue Risk | Best Job Search Use Case |\n| :--- | :--- | :--- | :--- | :--- |\n| Native platform upgrades (such as LinkedIn Premium) | Profile view data, InMail credits, and job insights | Native to LinkedIn with zero automation risk | Moderate to high if relying on cold InMails | Researching roles and checking who viewed your profile |\n| Personal networking CRMs and trackers | Logging contacts, referrals, and follow-up dates | Safe when used as an offline or manual tracker | None on its own | Staying organized across 20 or more target companies |\n| Contact lookup and inbox extensions | Finding direct emails and organizing LinkedIn messages | Generally low risk for read-only lookups and inbox tagging | High if paired with cold email blasts | Following up off-platform after an initial warm interaction |\n| Cloud-based sales and recruiter sequencers | Automated connection requests and multi-step DM drips | Higher risk due to remote servers and bulk activity patterns | Very high, as replies compete with sales spam | High-volume agency recruiting rather than personal job searches |\n| Comment-first local automation (Junior) | Discovering relevant posts and drafting bio-aligned comments | Designed for safety via local execution and natural patterns | Very low, as conversations begin publicly on posts | Turning domain expertise into warm recruiter and hiring manager replies |\n\nUnderstanding these five categories makes one pattern clear. Most job seekers do not fail because they lack a contact tracker or an email finder. They fail because nobody on the receiving end recognizes their name when they reach out.\n\n## Why Traditional Sales Automation Fails Job Seekers\n\nA popular piece of career advice tells candidates to treat their job search like a B2B sales pipeline. On paper, the comparison sounds practical: define an ideal company profile, build a lead list of hiring managers, and automate outreach until meetings land on your calendar. In practice, borrowing B2B sales automation software for a job search creates three structural problems that hurt your odds of getting hired.\n\nFirst, job seekers operate with asymmetric reputational risk. A B2B sales development rep targeting a total addressable market of 50,000 accounts can afford to annoy a few hundred prospects with clunky merge-tag messages. If a sequence feels robotic, the rep moves on to the next territory. A job seeker has one personal career brand, one employment history, and often a relatively small circle of target peers within a specific industry and seniority band. If a VP of Engineering receives a stiff, clearly automated message from you, that impression lingers long after the outreach ends. You cannot spin up a second personal LinkedIn identity to try again next quarter.\n\nSecond, cold DMs and connection notes suffer from severe inbox saturation. Hiring managers at growing companies rarely check their message requests with an open mind. Every morning, their inbox fills up with software vendors, marketing agencies, offshore dev shops, and dozens of identical \"I saw your company is hiring and would love to pick your brain\" notes. Even a well-written cold message from a qualified candidate gets skimmed in two seconds or buried under sponsored InMails. For a deeper breakdown of how modern outreach tools avoid becoming inbox noise, our guide on [software for scaling LinkedIn outreach without spamming](https://www.heyjunior.ai/blog/top-software-scaling-linkedin-outreach-without-spamming-2) explains why conversation context matters far more than raw message volume.\n\nThird, cloud-based automation tools create technical footprints that put a candidate's primary professional asset at risk. Many sales outreach platforms run inside remote cloud browsers hosted in shared data centers. Even when they claim to assign dedicated proxies, their click cadence, browser fingerprints, and repetitive daily connection quotas look distinctly different from a real human browsing LinkedIn at a desk. LinkedIn actively monitors for automated session behavior, and losing access to your profile, even temporarily for identity verification or a cooldown restriction, can stall active interviews and disrupt recruiter communication overnight.\n\nEvaluating any automation software through a safety-first lens requires looking closely at architecture and interaction design, topics we cover in detail in our framework on [features to look for in a LinkedIn automation platform](https://www.heyjunior.ai/blog/linkedin-automation-platform-features). For a job seeker, a tool should protect your account first and improve the quality of your interactions second.\n\n## How Junior Works as Safe Job Seeker Networking Software\n\nJunior was built around a simple observation about how professional relationships actually form on LinkedIn. People rarely trust strangers who barge into their DMs asking for favors, yet they almost always notice thoughtful contributors who add value in their comment sections.\n\n![Diagram comparing cloud sequencer cold messaging with Junior's safe local post-commenting architecture.](https://assets.bevisible.app/inline-images/j57a2mv6m98csxv7zhrct2t2nx8m47ej/inline-2-1798132657400-8rcyvv.png)\nInstead of treating networking as an inbox numbers game, Junior centers the workflow on strategic post commenting. When a hiring manager, founder, or team lead publishes a post about a problem their department is facing, they are actively paying attention to the replies for the next few hours. Their guard is down, they are already thinking about the topic, and their inbox filters are nowhere in sight. Showing up in that comment thread with a sharp, relevant perspective puts your name and headline directly in front of the person who makes hiring decisions, alongside the peers who shape their team's opinions.\n\n### Local Execution vs. Cloud-Based Connection Tools\n\nThe technical difference between local execution and cloud-hosted automation is one of the most overlooked safety factors in LinkedIn software. Cloud tools require you to hand over session cookies or credentials so a remote server can log into your LinkedIn account from another location and fire actions on a timer.\n\nJunior takes the opposite path by running locally on your own machine. Because activity originates from your own computer, network environment, and normal browser context, there is no remote datacenter login mismatch or suspicious cross-country session handoff. Junior also operates using natural interaction patterns rather than rapid-fire automated bursts. For job seekers who rely on their LinkedIn profile daily to research companies, message recruiters, and verify their work history for background checks, keeping execution local removes one of the biggest triggers for account flags.\n\n### Bio-Aligned Drafting Instead of Generic Comment Templates\n\nAnyone who spends ten minutes on LinkedIn recognizes automated comment bots immediately. They leave hollow applause like \"Great insights, thanks for sharing!\" or parrot the post's opening sentence back with zero substance. Leaving generic AI comments is arguably worse than staying silent because it signals to hiring managers that you are trying to game visibility without actually reading their work.\n\nJunior avoids generic filler by drafting context-aware replies grounded in two inputs simultaneously: the specific LinkedIn post being discussed and your own unique bio and career goals. If you are a senior data analyst transitioning into fintech risk modeling, your reply to a post about fraud detection pipelines should sound like it came from someone who has cleaned messy transaction tables and dealt with false-positive alerts, not a generic career coach. When you review the draft, it already reflects your actual positioning and voice, allowing you to refine a detail or add a quick personal example before posting. For more guidance on evaluating voice fidelity across commenting tools, review our [evaluation checklist for automated ways to reply to LinkedIn posts in your voice](https://www.heyjunior.ai/blog/automated-ways-to-reply-to-linkedin-posts-in-my-voice-evaluation-checklist).\n\n### Replacing Cold DMs With Public Conversation Starters\n\nCold DMs force a binary outcome: either the recipient accepts your pitch right away, or you never hear back. Public comments create a much lower-friction bridge. When you leave a specific, helpful comment on a hiring manager's post, several organic things happen without any pushy outreach.\n\nThe author often replies directly to your comment, creating an immediate back-and-forth exchange. Curious about who gave such a sharp answer, they click your profile to read your headline and experience. Other team members or recruiters reading the thread see your name attached to credible domain expertise. Once that public exchange happens once or twice, following up with a connection request or short direct note stops being cold outreach. You are simply continuing a conversation you already started.\n\n## The Comment-to-Interview Workflow: A Step-by-Step Playbook\n\nSoftware only works as well as the strategy behind it. Even the safest tool will underperform if you comment randomly on viral motivational quotes or target accounts that never post original content. Here is a practical, repeatable workflow for turning Junior's comment-first visibility into real exploratory calls and interviews.\n\n![Four-step process flowchart showing the comment-to-interview networking playbook for job seekers.](https://assets.bevisible.app/inline-images/j57a2mv6m98csxv7zhrct2t2nx8m47ej/inline-3-1798132656858-4zvwus.png)\n### 1. Calibrate Your Bio, Target Roles, and Positioning\n\nBefore finding posts to reply to, tighten your LinkedIn profile and the bio context you give Junior. A hiring manager who clicks your name from a thoughtful comment needs to understand what you do and what level you operate at within five seconds.\n\nWrite a headline that states your function, specialization, and concrete scope rather than vague labels like \"Seeking New Opportunities.\" Make sure your Junior bio clearly captures your years of experience, the specific problems you solve, the types of teams you want to join, and any domain nuances you want reflected in comment drafts. The sharper your bio inputs are, the more natural and credible every suggested reply will sound.\n\n### 2. Build a Focused List of Active Decision-Makers\n\nA common mistake job seekers make is focusing exclusively on corporate recruiters. Recruiters play a vital role in screening and scheduling, yet functional hiring managers, directors, and senior individual contributors often shape the shortlist before a requisition even goes public.\n\nIdentify 25 to 40 companies you genuinely want to work for, then map out the people leading the teams you would join. Check who actually publishes posts or engages in discussions at least a few times a month. If a VP of Product has not posted since 2023, commenting on their profile will not help you, though you can track who their direct reports, peer directors, and startup advisors are talking to. Our framework on [how to find hiring managers on LinkedIn without cold messaging](https://www.heyjunior.ai/blog/find-hiring-managers-linkedin-without-cold-messaging-2) walks through practical ways to identify active decision-makers and map out where they spend time on the feed.\n\n### 3. Review, Personalize, and Publish Context-Aware Replies\n\nTreat every Junior-drafted reply as a sharp first draft from an assistant who knows your background, never as mindless autopilot. Spend 15 to 20 minutes a day reviewing relevant industry discussions Junior surfaces for you.\n\nWhen a draft hits the right angle, elevate it with one concrete detail only you would know. That might be a quick lesson from a migration you led, a specific tradeoff between two tools you have used in production, or a concise follow-up question that invites the author to clarify their point. Questions that show domain fluency work remarkably well because authors enjoy expanding on their own ideas in the comments. Keep your comments concise, usually two to four sentences, so they are easy to read on mobile feeds.\n\n### 4. Bridge From Public Threads to Warm Direct Messages\n\nDo not rush into someone's inbox after a single comment. Give the interaction room to breathe across two or three touchpoints over one to two weeks, or wait until the author explicitly replies to your comment or views your profile.\n\nWhen you do send a connection request or short message, reference the exact discussion rather than launching into an application pitch. Keep it grounded and easy to answer, such as mentioning that you appreciated their point about onboarding bottlenecks on distributed teams and asking how they are thinking about team structure heading into Q1. Notice there is no attached resume and no demand for a 30-minute favor. If they are hiring or anticipating headcount, your profile headline and previous comments already do the heavy lifting.\n\n### A Realistic Search Scenario: Moving From Ignored Applications to Warm Replies\n\nConsider how this plays out in practice for a mid-career specialist. Take an illustrative scenario of a senior product operations manager relocating to a new city and targeting Series B and Series C software companies. During her first month, she applies through standard job boards and sends 40 cold connection notes offering to \"connect and learn about open ops roles.\" Nearly every application sits untouched, and only three people accept her connection requests, none of whom reply to her follow-up pitch.\n\nShe resets her approach in month two using a comment-first rhythm. She narrows her target list to 30 SaaS companies with growing product teams and updates her bio context around cross-functional launch readiness, pricing rollouts, and internal tooling governance. Using Junior locally each morning before work, she reviews discussions started by Heads of Product, Directors of Operations, and Chief of Staff leaders in that cohort.\n\nOver three weeks, she publishes three to four thoughtful comments per weekday. On a Head of Product's post complaining about sales teams selling unreleased features, she shares a concise comment about how a lightweight launch-tier checklist cut those escalations at her last company. The Head of Product replies asking how they defined the tiers, checks her profile that afternoon, and accepts her connection request the next morning. Two weeks later, when that team opens a Product Operations Lead role, she does not submit cold into an applicant pool of 600 resumes. She messages the person who already knows how she thinks, lands a screening conversation within 48 hours, and enters the interview loop as a known quantity.\n\n## Evaluating Safety, Voice, and Fit Before Choosing Any Tool\n\nIf you are comparing Junior against other job seeker networking software options on the market, run every candidate tool through four practical criteria before connecting your LinkedIn account.\n\n### Execution Environment and Pace\n\nAsk where the software runs and how it paces activity. Tools hosted on remote cloud servers introduce session anomalies that LinkedIn's anti-automation systems are built to detect. Local execution on your own machine, paired with natural pacing that avoids sudden bursts of hundreds of actions per hour, dramatically reduces technical risk. Never trust any tool that promises you can safely send 100 automated connection requests a day to strangers. LinkedIn enforces strict weekly invitation limits, and pushing against those ceilings repeatedly puts your account under scrutiny.\n\n### Public Visibility vs. Private Spam\n\nEvaluate whether the software pushes you into crowded inboxes or elevates your public credibility. Even well-crafted cold DMs face steep skepticism because recipients receive dozens of automated messages daily. Software built around strategic post commenting places your insights in an environment where authors want engagement. This same dynamic applies across B2B networking; if you want to see how conversation-led commenting translates into real pipeline mechanics, check out our guide on [building pipeline using LinkedIn comments](https://www.heyjunior.ai/blog/build-pipeline-linkedin-comments).\n\n### Authentic Voice and Context Awareness\n\nTest how the tool generates text. If a platform relies on static fill-in-the-blank templates, recipients spot the pattern within seconds. Look for software that reads the actual post context alongside your personal bio and career objectives, producing replies you would genuinely be proud to attach your name to. You should always retain human review and approval before anything goes public.\n\n### Compliance With Your Personal Bandwidth\n\nA job search is already exhausting. Software should shrink the friction of finding worthwhile conversations and drafting thoughtful starting points, not bury you in complex campaign builders, multi-branch drip trees, or daily troubleshooting. If a tool takes five hours to configure before you start your first conversation, it was built for a full-time outbound agency, not an individual candidate managing interviews, take-home assignments, and real life.\n\n## Common Failure Modes and Edge Cases to Avoid\n\nEven with safe local software, job seekers can undermine their own networking through avoidable strategic mistakes. Watching out for these common failure modes keeps your reputation intact and your time focused on conversations that actually lead to offers.\n\n### Publishing Unedited Replies on Sensitive Posts\n\nOne of the fastest ways to look out of touch on LinkedIn is leaving an upbeat or overly analytical comment on a post where an author is announcing layoffs, personal bereavement, health news, or company closures. Never treat AI-assisted drafting as set-and-forget autopilot. Read the entire post carefully, verify the emotional tone, and skip or write a brief, sincere human note from scratch whenever a post touches on sensitive personal or organizational news.\n\n### Chasing Mega-Influencer Comment Sections\n\nIt is tempting to comment on posts from LinkedIn creators who have 200,000 followers because those posts get constant traffic. In reality, your comment becomes #384 in a flood of noise that neither the creator nor your target hiring managers will ever scroll through. Focus your energy on posts with 5 to 40 comments written by working managers, directors, founders, and recruiters at companies you would actually join. In a smaller thread, every thoughtful comment gets read.\n\n### Pitching Your Resume Inside Public Comments\n\nDo not hijack someone else's post to announce that you are looking for a job. Writing \"Great perspective on supply chain risk! By the way, I'm actively looking for Senior Logistics roles and would love to connect\" looks transactional and distracts from the author's topic. Let your profile headline and your insight speak for you. If your comment adds real value to the thread, interested hiring managers will click your profile on their own.\n\n### Navigating a Stealth Search While Currently Employed\n\nOne edge case most networking guides ignore is how to use public commenting when you are still employed and do not want your current manager to know you are interviewing. Because LinkedIn comments appear in your public activity feed and occasionally show up in your network's feeds, commenting loudly on \"I'm hiring!\" threads or job-seeker support groups will raise eyebrows internally.\n\nIn a stealth search, shift your commenting focus completely toward industry craft, technical problem-solving, and sector trends. When a Director of Engineering at a target company posts about database indexing tradeoffs or deployment pipelines, leaving a sharp technical comment looks like healthy professional engagement, not job hunting. Your current employer sees an engaged specialist building industry credibility, while your target hiring manager sees a peer worth talking to. Pair that approach with discreet profile updates and quiet follow-ups using the principles in our [checklist for warming up outbound contacts on LinkedIn](https://www.heyjunior.ai/blog/warm-up-outbound-leads-linkedin-checklist), and you can build strong momentum before ever updating your open-to-work status.\n\n## Combining Junior With Your Broader Job Search Stack\n\nJob seeker networking software works best when each piece does one clear job without stepping on the others. Rather than stacking multiple overlapping automation extensions onto your browser, which creates conflicting scripts and unpredictable LinkedIn activity, keep a lean, intentional setup.\n\nUse Junior locally as your visibility and conversation engine. Let it handle the heavy lifting of scanning for relevant discussions in your niche and drafting replies grounded in your bio and goals. Because it focuses on public commenting and natural interaction patterns, it establishes warm recognition before any direct outreach begins.\n\nPair that public visibility with a simple tracking habit. Whether you use a clean spreadsheet or a lightweight personal contact tracker like the ones discussed by candidates on Reddit, log the specific hiring managers whose posts you have engaged with, what topic you discussed, and when you plan to send a low-pressure follow-up note. Tracking prevents you from accidentally repeating yourself or dropping a warm thread when interviews pick up.\n\nFinally, keep native tools like [LinkedIn Premium](https://premium.linkedin.com/) optional rather than mandatory. If you have Premium, its \"who viewed your profile\" insights pair nicely with comment-first networking because you can immediately spot when a hiring manager checks out your background right after reading one of your replies. If you are on a free LinkedIn account, you can still execute the full comment-to-interview workflow effectively by focusing on direct replies, profile quality, and consistent weekly engagement with your target list.\n\n## Frequently Asked Questions About Job Seeker Networking Software\n\n### Can LinkedIn restrict my account for using job seeker networking software?\n\nYes, if you use tools built around aggressive volume or cloud-based session hijacking. LinkedIn monitors for sudden spikes in connection requests, automated profile scraping, repetitive DM sequences, and remote logins from unfamiliar data centers. Choosing software like Junior that runs locally on your own machine, follows natural interaction patterns, and prioritizes thoughtful post commenting instead of bulk cold messaging significantly lowers those account safety risks.\n\n### Is commenting on LinkedIn posts actually better than sending cold InMails or DMs?\n\nFor most job seekers, yes, especially early in a relationship. Cold DMs and InMails drop you into an inbox overflowing with vendor pitches, where strangers are conditioned to hit archive. Thoughtful comments put your perspective directly inside an active thread while the hiring manager is already paying attention to that subject. Once you have had one or two meaningful public exchanges, sending a direct message becomes a warm follow-up rather than an interruption.\n\n### What if I am still employed and need to network discreetly?\n\nYou can still network effectively through comments without signaling that you are leaving your current role. Avoid commenting on public job-board posts or announcement threads that scream \"actively hunting.\" Instead, concentrate on discussions about technical challenges, strategic tradeoffs, and domain trends shared by leaders at your target companies. Sharing thoughtful industry insights looks completely natural to a current employer while still putting your expertise directly in front of future hiring managers.\n\n### Do I still need LinkedIn Premium or a contact tracker if I use Junior?\n\nYou do not need LinkedIn Premium for Junior to work, though Premium can complement your search if you want full visibility into who viewed your profile after reading your comments. A simple contact tracker or spreadsheet is always worthwhile once you start juggling conversations across more than a dozen target companies, helping you track warm threads and follow-up timing cleanly.\n\n## Building a Sustainable Weekly Networking Rhythm\n\nSustainable job searches rarely come from weekend bursts of 100 cold applications or aggressive automation blasts. They come from steady, credible visibility in front of the exact teams that need your skill set.\n\nStart small this week. Refine your LinkedIn headline and your Junior bio so both reflect the concrete problems you solve. Build a focused list of 20 to 30 active hiring managers and team leaders in your target industry, set aside 20 minutes each morning to review and polish Junior's context-aware comment drafts on your own computer, and let public conversations warm up the room before you ever send a direct message. When your name already means something in the comment section, the inbox stops being a wall and starts acting like an open door.", "created_at": "2026-12-27T17:19:22.395648+00:00", "updated_at": "2026-12-27T17:19:22.395655+00:00"};
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+    <script>
+        function looksLikeHtml(content) {
+            return /<\/?[a-z][\s\S]*>/i.test(content);
+        }
+
+        function escapeHtml(content) {
+            return content
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatPlainText(content) {
+            return content
+                .split(/\n{2,}/)
+                .map(paragraph => `<p>${escapeHtml(paragraph).replace(/\n/g, '<br>')}</p>`)
+                .join('');
+        }
+
+        // The page header already renders the title, so drop a leading H1 the CMS repeats in the body.
+        function stripLeadingTitle(content) {
+            if (looksLikeHtml(content)) {
+                return content.replace(/^\s*<h1\b[^>]*>[\s\S]*?<\/h1>\s*/i, '');
+            }
+            return content.replace(/^\s*#\s+[^\n]*\n+/, '');
+        }
+
+        function renderArticleBody(rawContent) {
+            const content = stripLeadingTitle((rawContent || '').trim()).trim();
+            if (!content) {
+                return '<p>This article has no content yet.</p>';
+            }
+
+            if (looksLikeHtml(content)) {
+                if (window.DOMPurify) {
+                    return window.DOMPurify.sanitize(content);
+                }
+                return content;
+            }
+
+            if (window.marked) {
+                const markdownHtml = window.marked.parse(content, {
+                    gfm: true,
+                    breaks: true,
+                    mangle: false,
+                    headerIds: true
+                });
+                if (window.DOMPurify) {
+                    return window.DOMPurify.sanitize(markdownHtml);
+                }
+                return markdownHtml;
+            }
+
+            return formatPlainText(content);
+        }
+
+        function createShareButtons(url, title, position) {
+            const encodedUrl = encodeURIComponent(url);
+            const encodedTitle = encodeURIComponent(title);
+            
+            const buttons = [
+                {
+                    name: 'LinkedIn',
+                    url: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
+                    icon: '<svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>'
+                },
+                {
+                    name: 'X',
+                    url: `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`,
+                    icon: '<svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>'
+                },
+                {
+                    name: 'Facebook',
+                    url: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
+                    icon: '<svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>'
+                },
+                {
+                    name: 'WhatsApp',
+                    url: `https://api.whatsapp.com/send?text=${encodedTitle}%20${encodedUrl}`,
+                    icon: '<svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>'
+                },
+                {
+                    name: 'Reddit',
+                    url: `https://reddit.com/submit?url=${encodedUrl}&title=${encodedTitle}`,
+                    icon: '<svg viewBox="0 0 24 24"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.688-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/></svg>'
+                },
+                {
+                    name: 'Email',
+                    url: `mailto:?subject=${encodedTitle}&body=${encodedUrl}`,
+                    icon: '<svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>'
+                }
+            ];
+
+            let html = `<div class="share-row ${position === 'top' ? 'top-share' : ''}">`;
+            
+            buttons.forEach(btn => {
+                html += `<a href="${btn.url}" target="_blank" rel="noopener noreferrer" class="share-button" data-cta="share-${position}-${btn.name.toLowerCase()}">
+                    ${btn.icon} ${btn.name}
+                </a>`;
+            });
+
+            html += `<button class="share-button" onclick="navigator.clipboard.writeText('${url.replace(/'/g, "\\'")}'); alert('Link copied to clipboard!');" data-cta="share-${position}-copy">
+                <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg> Copy Link
+            </button>`;
+
+            if (navigator.share) {
+                html += `<button class="share-button" onclick="navigator.share({title: '${title.replace(/'/g, "\\'")}', url: '${url.replace(/'/g, "\\'")}'}).catch(console.error);" data-cta="share-${position}-native">
+                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg> Share
+                </button>`;
+            }
+
+            html += `</div>`;
+            return html;
+        }
+
+        document.addEventListener('DOMContentLoaded', async function() {
+            const container = document.getElementById('article-content');
+            
+            try {
+                let post;
+                
+                // If we have injected data (static page), use it directly
+                if (window.__INITIAL_ARTICLE_DATA__) {
+                    post = window.__INITIAL_ARTICLE_DATA__;
+                } else {
+                    // Otherwise, we are on the dynamic route, fetch from API
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const slug = urlParams.get('slug');
+                    
+                    if (!slug) {
+                        throw new Error('Article not found.');
+                    }
+                    
+                    // Redirect to the new static URL format
+                    window.location.replace(`/blog/${slug}/`);
+                    return;
+                }
+                
+                document.title = `${post.title} - Junior`;
+                
+                const date = new Date(post.published_at).toLocaleDateString();
+                const assetRoot = window.__INITIAL_ARTICLE_DATA__ ? '../../' : '';
+                const ctaSrc = 'blog-' + String(post.slug || 'article').replace(/[^a-z0-9-]/gi, '').slice(0, 60);
+                const isJobSeekerPost = /(job|recruit|hiring|career|resume|interview|candidate|applicant|sonara)/i
+                    .test((post.slug || '') + ' ' + (post.title || ''));
+                const tryItHref = assetRoot + 'try-it.html?goal=' + (isJobSeekerPost ? 'jobs' : 'sales') + '&src=' + encodeURIComponent(ctaSrc);
+                const trialHref = isJobSeekerPost
+                    ? assetRoot + 'register.html?src=' + encodeURIComponent(ctaSrc) + '&audience=jobseeker&identity=personal'
+                    : assetRoot + 'register.html?plan=enterprise&src=' + encodeURIComponent(ctaSrc) + '&audience=company&identity=company';
+                const navTrial = document.getElementById('article-nav-trial');
+                if (navTrial && isJobSeekerPost) {
+                    navTrial.href = assetRoot + 'register.html?src=article-nav&audience=jobseeker&identity=personal';
+                }
+                
+                const safeTitle = escapeHtml(post.title || '');
+                let html = `
+                    <header class="article-header">
+                        <h1 class="article-title">${safeTitle}</h1>
+                        <div class="article-meta">Published on ${date}</div>
+                    </header>
+                `;
+
+                const shareUrl = window.location.origin + window.location.pathname;
+                html += createShareButtons(shareUrl, post.title, 'top');
+                
+                if (post.featured_image_url) {
+                    html += `<img src="${escapeHtml(post.featured_image_url)}" alt="${safeTitle}" class="article-featured-image">`;
+                }
+                
+                html += `
+                    <div class="article-content">
+                        ${renderArticleBody(post.content)}
+                    </div>
+                    <aside class="article-cta" aria-label="Try Junior">
+                        <h2>${isJobSeekerPost ? 'See what Junior would say on a recruiter or hiring manager post' : 'See what Junior would say on a post from your market'}</h2>
+                        <p>${isJobSeekerPost ? 'Paste a real LinkedIn post and get the comment Junior would write for your job search. No login needed.' : 'Paste a real LinkedIn post and get the comment Junior would write for your business. No login needed.'}</p>
+                        <div class="article-cta-actions">
+                            <a href="${tryItHref}" class="primary-button" data-cta="article-cta-try-it">See a sample comment</a>
+                            <a href="${trialHref}" class="article-cta-secondary" data-cta="article-cta-trial">Start a 14-day free trial</a>
+                        </div>
+                        <p class="article-cta-fine">14 days free on every plan. Card required, $0 today, cancel anytime.</p>
+                    </aside>
+                `;
+                
+                html += createShareButtons(shareUrl, post.title, 'bottom');
+                
+                container.innerHTML = html;
+            } catch (err) {
+                container.innerHTML = `<p>${err.message}</p>`;
+                console.error(err);
+            }
+        });
+    </script>
+</body>
+</html>
