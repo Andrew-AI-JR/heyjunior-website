@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Stop counting raw comments. Learn how to track target account replies on LinkedIn, score buying signals, and turn public engagement into qualified pipeline.">
+    <title>How to track which target accounts answer your LinkedIn comments - Junior</title>
+    <link rel="stylesheet" href="../../css/styles.css?v=20261005-cro">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script defer src="../../js/analytics.js?v=20261124-ref"></script>
+    <script src="../../js/api-config.js"></script>
+    <style>
+        .article-container {
+            max-width: 860px;
+            margin: 48px auto;
+            padding: 0 20px;
+        }
+        .article-header {
+            margin-bottom: 32px;
+        }
+        .article-cta {
+            margin: 40px 0 8px;
+            padding: 28px;
+            border-radius: 14px;
+            background: #EEF7FD;
+            border: 1px solid #DCE6EE;
+        }
+        .article-cta h2 { margin: 0 0 8px; font-size: 1.4rem; line-height: 1.25; color: #0B0F14; }
+        .article-cta p { margin: 0 0 16px; color: #5B6674; line-height: 1.6; }
+        .article-cta-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 12px; }
+        .article-cta-secondary { color: #255DB8; font-weight: 700; }
+        .article-cta .article-cta-fine { margin: 0; font-size: 0.88rem; }
+        .article-title {
+            font-size: clamp(2rem, 3vw, 2.9rem);
+            margin-bottom: 14px;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            color: #020617;
+        }
+        .article-meta {
+            color: #64748b;
+            font-size: 0.97rem;
+            font-weight: 500;
+        }
+        .article-featured-image {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            margin-bottom: 32px;
+        }
+        .article-content {
+            max-width: 72ch;
+            font-size: clamp(1.06rem, 1.2vw, 1.2rem);
+            line-height: 1.85;
+            color: #1f2937;
+        }
+        .article-content > *:first-child {
+            margin-top: 0;
+        }
+        .article-content > *:last-child {
+            margin-bottom: 0;
+        }
+        .article-content h2 {
+            margin-top: 2.1em;
+            margin-bottom: 0.8em;
+            line-height: 1.25;
+            letter-spacing: -0.01em;
+            color: #020617;
+        }
+        .article-content h3 {
+            margin-top: 1.7em;
+            margin-bottom: 0.65em;
+            line-height: 1.3;
+            letter-spacing: -0.005em;
+            color: #1e293b;
+        }
+        .article-content h4 {
+            margin-top: 1.4em;
+            margin-bottom: 0.55em;
+            line-height: 1.35;
+            color: #334155;
+        }
+        .article-content p {
+            margin: 0 0 1.3em;
+        }
+        .article-content ul,
+        .article-content ol {
+            margin: 0 0 1.3em 1.35em;
+            padding: 0;
+        }
+        .article-content li {
+            margin-bottom: 0.45em;
+        }
+        .article-content strong {
+            color: #0B0F14;
+        }
+        .article-content a {
+            color: #255DB8;
+            text-decoration-thickness: 0.08em;
+            text-underline-offset: 0.16em;
+        }
+        .article-content blockquote {
+            margin: 0 0 1.5em;
+            padding: 0.9em 1.1em;
+            border-left: 4px solid #94a3b8;
+            color: #334155;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+        .article-content pre {
+            overflow-x: auto;
+            padding: 14px;
+            border-radius: 8px;
+            background: #0B0F14;
+            color: #e2e8f0;
+            margin-bottom: 1.5em;
+            font-size: 0.93em;
+            line-height: 1.6;
+        }
+        .article-content code {
+            font-family: Consolas, "SFMono-Regular", Menlo, Monaco, monospace;
+            font-size: 0.95em;
+            background: #f1f5f9;
+            padding: 0.12em 0.35em;
+            border-radius: 4px;
+        }
+        .article-content pre code {
+            background: transparent;
+            padding: 0;
+        }
+        .article-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.5em;
+            display: block;
+            overflow-x: auto;
+        }
+        .article-content th,
+        .article-content td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .article-content th {
+            background: #f8fafc;
+            color: #0B0F14;
+        }
+        .article-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin: 0.6em 0 1.3em;
+        }
+        .article-content hr {
+            border: none;
+            border-top: 1px solid #e2e8f0;
+            margin: 2em 0;
+        }
+        .article-content figure {
+            margin: 0 0 1.5em;
+        }
+        .article-content figcaption {
+            color: #64748b;
+            font-size: 0.92em;
+            margin-top: 0.55em;
+        }
+        .article-loading {
+            text-align: center;
+            padding: 40px;
+            color: #64748b;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #2F6FD6;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .share-row {
+            display: flex;
+            gap: 12px;
+            margin: 24px 0;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .share-row.top-share {
+            margin-top: 16px;
+            margin-bottom: 0;
+        }
+        .share-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-decoration: none;
+            color: #334155;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .share-button:hover {
+            background: #e2e8f0;
+            color: #0B0F14;
+            border-color: #cbd5e1;
+            text-decoration: none;
+        }
+        .share-button svg {
+            width: 16px;
+            height: 16px;
+            margin-right: 8px;
+            fill: currentColor;
+        }
+        @media (max-width: 768px) {
+            .article-container {
+                margin: 28px auto;
+                padding: 0 16px;
+            }
+            .article-header {
+                margin-bottom: 24px;
+            }
+            .article-content {
+                font-size: 1.04rem;
+                line-height: 1.75;
+            }
+            .article-content table {
+                font-size: 0.93rem;
+            }
+            .article-content pre {
+                padding: 12px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/brand.css?v=20261111-pop2">
+
+    <link rel="canonical" href="https://heyjunior.ai/blog/track-target-accounts-linkedin-comments/">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://heyjunior.ai/blog/track-target-accounts-linkedin-comments/">
+    <meta property="og:title" content="How to track which target accounts answer your LinkedIn comments">
+    <meta property="og:description" content="Stop counting raw comments. Learn how to track target account replies on LinkedIn, score buying signals, and turn public engagement into qualified pipeline.">
+    <meta property="og:image" content="https://assets.bevisible.app/featured-images/j574534rh8c7e86bv6nj7446zh8mz8nt/how-to-track-which-target-accounts-answer-your-lin-1798426074980-pyngmq.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://heyjunior.ai/blog/track-target-accounts-linkedin-comments/">
+    <meta name="twitter:title" content="How to track which target accounts answer your LinkedIn comments">
+    <meta name="twitter:description" content="Stop counting raw comments. Learn how to track target account replies on LinkedIn, score buying signals, and turn public engagement into qualified pipeline.">
+    <meta name="twitter:image" content="https://assets.bevisible.app/featured-images/j574534rh8c7e86bv6nj7446zh8mz8nt/how-to-track-which-target-accounts-answer-your-lin-1798426074980-pyngmq.png">
+    
+</head>
+<body data-page="article" class="i18n-ready">
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="../../index.html"><img src="../../images/junior-logo.png" alt="Junior Logo" class="logo-img"></a>
+            </div>
+            <button class="mobile-menu-toggle" aria-label="Toggle mobile menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <div class="nav-group">
+                    <li><a href="index.html#use-cases">Use Cases</a></li>
+                    <li><a href="index.html#features">Features</a></li>
+                    <li><a href="../../why-commenting-works.html">Why Commenting Works</a></li>
+                    <li><a href="../../blog.html">Blog</a></li>
+                    <li><a href="../../try-it.html">Try It</a></li>
+                    <li><a href="help.html">Help</a></li>
+                </div>
+                <div class="nav-actions">
+                    <li><a href="register.html?src=article-nav&amp;audience=company&amp;identity=personal" class="cta-button" id="article-nav-trial">Start free trial</a></li>
+                    <li><a href="portal.html" class="nav-login-link">Login</a></li>
+                </div>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="article-container" style="padding-top: 120px;">
+        <a href="../../blog.html" class="back-link">← Back to Blog</a>
+        
+        <div id="article-content">
+            <div class="article-loading">Loading article...</div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Junior. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        window.__INITIAL_ARTICLE_DATA__ = {"id": 204, "slug": "track-target-accounts-linkedin-comments", "title": "How to track which target accounts answer your LinkedIn comments", "excerpt": "Stop counting raw comments. Learn how to track target account replies on LinkedIn, score buying signals, and turn public engagement into qualified pipeline.", "featured_image_url": "https://assets.bevisible.app/featured-images/j574534rh8c7e86bv6nj7446zh8mz8nt/how-to-track-which-target-accounts-answer-your-lin-1798426074980-pyngmq.png", "published_at": "2026-12-28T17:38:00+00:00", "content": "# How to track which target accounts answer your LinkedIn comments\n\nMost professionals who commit to commenting on LinkedIn track the wrong number. They count how many comments they left before noon, celebrate a stray spike in profile impressions, and assume visibility will naturally turn into pipeline. Three weeks later, their notification feed is crowded with polite reactions from peers, freelancers, and other sellers, while an actual reply from a target account's VP of Operations sits buried three scrolls deep beneath a birthday reminder and two poll updates.\n\nIf you do not track which target accounts answer your LinkedIn comments, you have no way to tell whether your outbound engagement is reaching buyers or echoing inside a peer bubble. Worse, you miss the exact window when a prospect is active, curious, and willing to keep a thread going.\n\nLearning how to track which target accounts answer your LinkedIn comments bridges the gap between public commenting and measurable outbound results. Whether you run B2B sales outreach, lead an agency managing executive profiles, search for a senior role, or build pipeline as a founder, the goal is identical: stop measuring effort by comment volume and start measuring reciprocity by named account.\n\n## Why comment volume metrics mislead outbound teams\n\nSetting a daily quota like \"leave 20 thoughtful comments a day\" is useful for building an initial habit, yet it quickly breaks down as a revenue or networking metric. LinkedIn rewards engagement velocity, not commercial relevance. When you comment broadly on popular industry creators, the algorithm surfaces your reply to people who already comment heavily on LinkedIn, which disproportionately means other founders, consultants, marketers, and job seekers rather than your target buyers.\n\nWithout account-level tracking, two failure modes appear almost immediately. First, you mistake high reply counts from peers for market traction. Second, you abandon topics that actually pull target buyers into conversation because those posts happen to get fewer overall likes.\n\nIn practice, tracking target account reciprocity often reveals a sharp split between loud threads and profitable threads. A comment on a niche supply-chain post with 14 reactions might draw a substantive two-paragraph reply from a logistics director on your Tier 1 account list, while a viral leadership post with 800 reactions generates 12 likes from strangers outside your market.\n\nTo fix this distortion, replace raw activity tracking with four account-level metrics that reflect genuine commercial or career progress:\n\n| Metric | What it measures | Why it matters more than comment count |\n| --- | --- | --- |\n| Target Account Reply Rate (TARR) | Percentage of targeted threads where someone at a named account replies directly to you | Separates buyer engagement from peer noise |\n| Multi-Turn Thread Depth | Share of replies that go beyond a one-line acknowledgement into two or more back-and-forth turns | Indicates real curiosity rather than polite scrolling |\n| Watercooler Account Capture | Replies from target account employees inside third-party creator or analyst threads | Surfaces silent buyers who rarely publish their own posts |\n| Reply-to-Conversation Conversion | Percentage of multi-turn comment threads leading to a connection, profile visit, or DM within 14 days | Connects public commenting directly to pipeline or interviews |\n\nTracking these four indicators forces an uncomfortable but productive audit. If 80% of your replies come from people outside your target list, the problem is rarely your writing style. Almost always, the problem is where you are commenting and how you choose threads.\n\n## Where target account replies actually happen on LinkedIn\n\nOne of the biggest blind spots in social selling trackers is assuming that target account tracking only means monitoring posts published by executives at those companies. Many enterprise buyers, engineering leaders, and hiring managers publish once a quarter or never post at all. If your tracking system only logs comments left on posts authored by your target accounts, you will miss a huge share of your addressable market.\n\nTarget account replies happen across three distinct LinkedIn surfaces, and your tracking setup needs to distinguish among them:\n\n1. **Direct posts from target account stakeholders.** These are updates published by VPs, directors, founders, or practitioners working at accounts on your list. They offer the cleanest attribution because the author represents the account directly. Engagement volume on these posts is often modest, which means a thoughtful comment stands out immediately.\n2. **Company page and product announcement threads.** Corporate pages usually receive lower conversational depth than personal profiles, yet product launches, event recaps, and hiring announcements frequently attract comments from internal team leads, champions, and partner managers. When an internal stakeholder replies to a nuanced question on their company's post, that signal is easy to overlook unless you log it.\n3. **Third-party watercooler threads.** Industry analysts, niche practitioners, category newsletters, and even competitors publish posts that pull your target buyers into the comment section. A director of finance who has not posted in eight months may still leave a sharp remark under an analyst's breakdown of software budgeting. Replying to that director inside a third-party thread, or posting a counterpoint that prompts them to reply to you, is often the fastest path to an authentic exchange.\n\nTracking these three surfaces separately matters because reply behavior differs across them. Authors on their own posts often feel social pressure to reply briefly to everyone who comments, which inflates shallow acknowledgements. By contrast, when an employee at a target account takes time to answer your comment inside someone else's thread, they are responding purely out of genuine interest in what you said.\n\n## The manual-to-automated spectrum for tracking target account replies\n\nOnce you decide to measure which accounts answer your comments, the next choice is operational: how much infrastructure do you actually need? Overengineering a tracking stack too early creates administrative drag that kills commenting consistency, while relying purely on memory breaks down the moment you cross roughly 15 active conversations a week.\n\n![A four-tier spectrum diagram showing options for tracking target account LinkedIn comments from manual logs to AI software.](https://assets.bevisible.app/inline-images/j574534rh8c7e86bv6nj7446zh8mz8nt/inline-1-1798426043821-lwibh9.png)\nMost teams fall into one of four operational tiers, each with clear boundaries around scale, accuracy, and LinkedIn account safety.\n\n### Tier 1: Native LinkedIn notifications and saved lists\n\nAt the simplest level, you can pair LinkedIn's Notifications tab with Sales Navigator account lists or bookmarked profile activity feeds. After leaving comments, you scan your notifications for replies and cross-reference the commenter's employer manually.\n\nThis approach works if you are a solo job seeker or founder tracking 10 to 15 dream companies and posting fewer than 15 comments per week. Beyond that threshold, native notifications break down for three reasons:\n\n* **Signal burial:** LinkedIn groups comment replies alongside post reactions, creator mentions, anniversary alerts, and poll closures. You cannot filter notifications solely by \"replies to my comments from saved target accounts.\"\n* **No historical export:** Once a notification scrolls past a few weeks, finding old threads requires digging through your profile's \"Comments\" activity feed, which lists every comment chronologically without company tags or reply-status filters.\n* **No team visibility:** If two reps or an agency strategist want to see whether a target account already engaged with a founder's comments last month, native notifications offer zero shared record.\n\n### Tier 2: A structured comment-to-account log\n\nThe highest-leverage upgrade for most individuals and small teams is a lightweight tracking sheet in Notion, Airtable, or Google Sheets. Instead of dumping every social media metric into a complex spreadsheet, you log only the fields required to verify reciprocity: the date, the target account name (or watercooler category), the post author, the direct link to your comment, whether a target contact answered, and the depth of the reply.\n\nA manual log takes about 15 seconds per comment when kept open in a pinned browser tab. Its main advantage is flexibility. You can tag a comment left on an industry analyst's post with the name of the target account that jumped into your sub-thread three days later, something rigid profile-level tools often miss. Its main limitation is human discipline. During busy sales weeks, reps tend to skip logging comments and fall behind on 48-hour audits.\n\n### Tier 3: CRM-integrated social signal logging\n\nFor B2B sales teams with established account-based workflows in HubSpot, Salesforce, or Attio, keeping LinkedIn comment replies isolated in a personal spreadsheet creates a visibility gap. An account executive preparing for a cold call or renewal conversation needs to know that a VP at that account debated a workflow bottleneck with a team member in a LinkedIn comment thread five days earlier.\n\nLogging substantive Level 2 and Level 3 comment replies as lightweight engagement notes inside the CRM solves this handoff problem. The mistake teams make here is logging every outbound comment into the CRM. Recording unanswered comments clutters account timelines with noise. Log only verified interactions where a target account stakeholder replied, engaged in a back-and-forth exchange, or reacted repeatedly across multiple threads.\n\n### Tier 4: AI LinkedIn engagement software for social selling\n\nAs outbound commenting scales across founders, sales teams, or agencies, manual discovery and tracking consume hours that should go toward high-value conversations. In 2026, AI LinkedIn engagement software generally spans four overlapping capabilities: AI-assisted commenting, prospect engagement and signal tracking, content creation, and sales intelligence.\n\nPlatforms take noticeably different architectural paths depending on whether they prioritize publishing volume, cloud sequences, or authentic conversation safety:\n\n* All-in-one content platforms like [Taplio](https://taplio.com/) combine AI-generated posts and comments with scheduling, analytics, relationship tracking, and lead discovery from post engagement.\n* Personal-voice engagement tools like [Supergrow](https://www.supergrow.ai/) focus on drafting content and AI-assisted comments in a user's voice alongside engagement and lead tracking.\n* Signal-based warm automation tools like [Valley](https://www.joinvalley.co/) emphasize automated outreach workflows triggered by prospect signals.\n* Safety-first commenting tools like [Junior](https://www.heyjunior.ai/) focus specifically on replacing cold DMs by finding relevant discussions, drafting context-aware replies grounded in the user's unique bio and goals, and running locally on the user's machine with natural interaction patterns rather than running risky cloud-based connection automation.\n\nChoosing among these options depends on what you are trying to optimize. If your primary bottleneck is publishing daily content and pulling leads from people who like your own posts, an all-in-one publishing suite makes sense. If your priority is entering target account discussions safely without triggering LinkedIn's cloud-automation red flags, pairing a local, context-aware commenting tool with a disciplined account reply tracker keeps your account protected while preserving human judgment. For a deeper breakdown of how to weigh these tradeoffs, see our [2026 selection framework for LinkedIn engagement automation tools](https://www.heyjunior.ai/blog/best-linkedin-automation-tool-engagement) and our [evaluation framework for LinkedIn automation platform features](https://www.heyjunior.ai/blog/linkedin-automation-platform-features).\n\n## Step-by-step workflow to track which target accounts answer your comments\n\nA reliable tracking system should never take longer to update than it takes to write good comments. The workflow below works equally well whether you track everything in a simple spreadsheet alongside manual commenting or pair it with AI-assisted reply drafting.\n\n![Flowchart illustrating the 5-step workflow to capture, audit, score, and convert target account replies on LinkedIn.](https://assets.bevisible.app/inline-images/j574534rh8c7e86bv6nj7446zh8mz8nt/inline-2-1798426048641-2gzbam.png)\n### Step 1: Segment your target list into three actionable tiers\n\nTrying to monitor 400 accounts at once guarantees shallow tracking. Before logging a single comment, divide your market into three strict buckets:\n\n* **Tier 1 Target Accounts (15 to 25 accounts):** High-priority accounts showing active buying context, recent leadership changes, hiring surges, or dream employers if you are interviewing. You should track every single comment and reply touching these accounts.\n* **Tier 2 Watchlist Accounts (50 to 100 accounts):** Strong ICP fits without immediate urgency. You track replies when contacts from these companies answer you, without forcing daily comment touches on every account.\n* **Ecosystem Watercooler Voices (10 to 15 people):** Influential operators, analysts, podcast hosts, and practitioners whose comment sections consistently attract employees from your Tier 1 and Tier 2 accounts.\n\nGive each Tier 1 account 2 to 4 named stakeholders to follow closely. Whenever a Tier 1 contact posts or comments anywhere on LinkedIn, it goes straight to the top of your daily queue.\n\n### Step 2: Capture the exact comment link at the moment you post\n\nMost people who try to track LinkedIn comments save the URL of the original post. That creates unnecessary friction during follow-up audits. When a popular post accumulates 60 or 120 replies over two days, finding your comment to check whether the target responded wastes minutes on every thread.\n\nInstead, right after posting a comment, click the three-dot menu next to your own comment and select **Copy link to comment**. Paste that permalink directly into your tracker. Later, clicking that URL opens the thread directly to your exact comment and any nested replies beneath it.\n\nKeep your intake log tight with seven fields:\n\n1. **Date Posted**\n2. **Account Bucket** (Tier 1 account name, Tier 2 account name, or Watercooler)\n3. **Thread Author & Role**\n4. **Comment Permalink**\n5. **Comment Angle** (for example: operational question, respectful counterpoint, tactical addition, or shared constraint)\n6. **Reply Status & Signal Level** (updated during audits)\n7. **Next Action & Owner**\n\nRecording the **Comment Angle** field is a subtle detail that pays off within three weeks. Once you have 40 or 50 logged comments, patterns emerge fast. You might notice that asking concise diagnostic questions generates twice as many replies from engineering directors as adding supportive validation statements.\n\n### Step 3: Run a 48-hour and 7-day reply audit\n\nChecking for replies only on the day you comment causes massive false negatives. Many senior executives and technical leaders publish a post in the morning, close LinkedIn for client or board meetings, and return 36 to 72 hours later to read through substantive comments. On watercooler threads, target buyers often browse over the weekend and reply to a debate started on Tuesday.\n\nSet two fixed 15-minute audit blocks on your calendar each week, such as Tuesday morning and Friday afternoon. During each block:\n\n* Open your LinkedIn profile, navigate to **Activity**, and filter by **Comments** to spot recent nested replies you might have missed in notifications.\n* Work down the open rows in your tracker from the past 7 days that are still marked \"Pending Audit,\" clicking the saved comment permalinks to verify whether the author or another target account employee replied.\n* Mark any row older than 7 days with zero response as \"Closed - No Reply\" so your active queue stays clean, while keeping the row in your historical database for monthly angle analysis.\n\n### Step 4: Score every reply on a 4-level signal scale\n\nTreating every reply equally skews your pipeline forecasts. A target VP replying \"Thanks for sharing!\" does not carry the same intent as a director replying with a two-sentence disagreement about implementation timelines. Standardize your tracker with a four-level scale:\n\n| Signal Level | What the reply looks like | What it tells you | Recommended next move |\n| --- | --- | --- | --- |\n| Level 0: No Reply | Author ignores the comment or leaves a single reaction without text | Thread moved too fast, angle was too generic, or stakeholder is a passive reader | Log outcome; analyze angle if pattern repeats across the account |\n| Level 1: Courteous Acknowledgment | Brief thanks, emoji, or one-word agreement | Polite visibility achieved, yet no conversational hook exists | Do not pitch or DM; return on a future post with a sharper operational angle |\n| Level 2: Substantive Elaboration | Target adds context, names an internal constraint, or tags a teammate | Genuine topical alignment and mild curiosity | Reply publicly with one helpful follow-up insight; send a context-rich connection request if unconnected |\n| Level 3: Direct Curiosity or Challenge | Target asks you a direct question, debates your point, or invites perspective | Active mental engagement and high openness to dialogue | Answer thoroughly in the thread first, then transition naturally to DMs only if deeper nuance requires privacy |\n\nUsing a consistent signal scale protects your team from premature outreach. If reps only graduate Level 2 and Level 3 threads into connection requests or direct conversations, acceptance rates stay high and your brand avoids the reputation of turning every public interaction into an ambush.\n\n### Step 5: Route verified replies into safe, context-aware next steps\n\nTracking replies is pointless if nothing changes after a target account answers you. When a Level 2 or Level 3 reply lands, follow a disciplined progression:\n\n* **First, finish the conversation in public.** Answer their question or expand on their point right inside the comment thread. Other stakeholders at the same target account often read replies silently, multiplying your visibility inside the buying committee.\n* **Second, connect with context if you are not yet connected.** Wait a few hours or until the thread wraps, then send a connection request referencing the exact debate rather than your product. Keep it brief and human.\n* **Third, move to DMs only when the topic earns privacy.** Sharing a specific benchmark, answering a company-specific constraint they would not want public, or sending a requested resource are natural reasons to message directly. Never pivot abruptly from a thoughtful comment exchange into a templated calendar link.\n\nFor detailed scripts and transition rules on moving from public threads into pipeline without spamming inboxes, explore our [practical framework for building pipeline using LinkedIn comments](https://www.heyjunior.ai/blog/build-pipeline-linkedin-comments) and our guide on [how to automate social selling on LinkedIn without turning your pipeline into inbox spam](https://www.heyjunior.ai/blog/automate-social-selling-linkedin).\n\n## A practical walkthrough: how a small B2B team tracks comment reciprocity in practice\n\nConsider how an illustrative three-person revenue team at a B2B supply-chain software company handles this transition over a 30-day sprint. Their goal is breaking into 40 mid-market logistics operators where cold emails routinely bounce off spam filters or sit unread.\n\nIn Week 1, the founder and two account executives each commit to leaving 10 comments a day. By Friday, they have posted 150 comments and earned 28 replies. Feeling encouraged, they assume the strategy is working. When they finally audit who replied, reality looks very different: 23 of the 28 replies came from freight brokers, SaaS founders, and supply-chain consultants. Only two came from named target accounts, and one crucial question from a Tier 1 VP of Operations had gone unanswered for four days because it arrived 52 hours after the original post and slipped past the rep's notifications.\n\nIn Week 2, the team resets using the tiered workflow. They narrow active tracking to 20 Tier 1 logistics accounts and 12 respected industry operators whose posts attract warehouse and operations directors. Every rep starts pasting comment permalinks into a shared tracker with the account bucket and comment angle tagged, followed by 15-minute audits every Tuesday and Friday.\n\nBy Week 4, the data changes how they write. They discover that commenting on broad \"AI in logistics\" thought-leadership posts pulls almost zero responses from target operators, whereas leaving specific, grounded comments on threads about warehouse labor handoffs and carrier detention penalties draws Level 2 and Level 3 replies from operations managers at six Tier 1 accounts. Even better, because they caught a VP's delayed Thursday reply during Friday's audit, the rep answered thoroughly in the thread, connected with zero pitch, and earned a warm inbound message three days later asking how they modeled one of the handoff bottlenecks. Nothing about their daily time commitment increased, yet shifting measurement from raw comment output to target account reciprocity turned wasted motion into qualified conversations.\n\n## Contrarian view: why chasing \"first comment\" speed hurts target account reply rates\n\nA common piece of advice across LinkedIn growth playbooks is setting instant post alerts so you or an automated bot can drop the first comment within 60 seconds of a target prospect publishing. The theory sounds logical: early comments capture top placement, accumulate early likes, and stay visible at the top of the thread.\n\nIn practice, chasing first-comment speed actively undermines target account reply rates for three reasons:\n\n1. **Speed forces generic commentary.** Nobody can read a nuanced 250-word operational post, connect it to real industry experience, and write a thoughtful perspective in 45 seconds. Instant comments almost always read like formulaic summaries (\"Spot on about retention! Point #2 really resonates!\"). Sharp buyers recognize bot-like filler instantly and scroll right past it without replying.\n2. **Early comments get buried by timing dynamics.** Authors who post in the morning often step away for several hours before engaging deeply in their own comment section. When they return, they frequently prioritize thoughtful comments posted two to five hours later that respond not only to the original post, but also to early debate emerging in the thread.\n3. **Alert-chasing breaks topic discipline.** When your workflow rewards reacting to whichever post notification fires first, you end up commenting on random personal updates or off-topic memes just to stay visible. That dilutes your positioning and trains buyers to view you as a persistent commenter rather than a credible peer.\n\nInstead of optimizing for speed, optimize for relevance and voice consistency. Using AI to surface discussions worth joining and draft replies grounded in your actual bio, perspective, and goals protects quality while saving research time. That is why [Junior](https://www.heyjunior.ai/) focuses on finding relevant conversations and drafting context-aware, human-sounding replies locally on the user's machine with natural interaction patterns, rather than blasting instant cloud-automated remarks the second a post goes live. If you want a structured way to audit reply quality before hitting send, read our [practical framework on AI tools for personalized LinkedIn replies](https://www.heyjunior.ai/blog/ai-tools-personalized-linkedin-replies-framework) and our [evaluation checklist for automated ways to reply to LinkedIn posts in your voice](https://www.heyjunior.ai/blog/automated-ways-to-reply-to-linkedin-posts-in-my-voice-evaluation-checklist).\n\n## Edge cases, blind spots, and failure modes when tracking LinkedIn target accounts\n\nEven a disciplined comment-tracking system runs into messy edge cases once you operate it for a few months. Knowing where attribution breaks down keeps you from making bad strategic decisions based on incomplete data.\n\n### Silent readers and corporate social media restrictions\n\nIn regulated industries such as financial services, healthcare, defense, and enterprise IT, senior buyers frequently read LinkedIn comment threads without ever posting a public reply. Legal or communications policies may discourage them from debating vendors in public, or they simply prefer to observe quietly before acting.\n\nIf you judge an account solely by direct comment replies, you risk abandoning a warm account right before it converts. Counter this blind spot by tracking two secondary signals alongside your comment tracker:\n\n* **Profile views from target companies:** Note when stakeholders at a Tier 1 account view your profile within 48 hours of a substantive comment you left on a watercooler thread.\n* **Cross-surface reactions and silent connection acceptances:** When a VP who never replied to your three comments accepts your connection request within minutes or reacts to one of your own posts later that month, tag that as silent reciprocity in your account log.\n\n### Multi-person overlap in agencies and sales teams\n\nWhen two account executives comment on the same VP's post with contradictory advice, or when a lead-generation agency manages commenting across multiple executive profiles for different clients, uncoordinated tracking creates awkward collisions. Worse, if an agency cannot show clients which named target accounts actually responded to the executive's comments, retainers look like vanity engagement rather than pipeline creation.\n\nAgencies and multi-rep teams should maintain a shared suppression or coordination view showing who commented on which Tier 1 account within the past 72 hours. If you manage social engagement across multiple client accounts, our [practical framework for managing LinkedIn commenting across multiple clients](https://www.heyjunior.ai/blog/tools-manage-linkedin-commenting-multiple-clients) breaks down how to keep voices, trackers, and reporting cleanly separated.\n\n### Adapting target account tracking for job seekers\n\nWhile sales teams use target account tracking to measure buying-committee traction, job seekers can run the exact same system to track hiring managers, department heads, and recruiters at target employers. Instead of Tier 1 revenue accounts, your Tier 1 list consists of 15 to 20 companies where you want to work, paired with the engineering, product, or marketing leaders running those teams.\n\nWhen a hiring manager at a target company gives you a Level 2 or Level 3 reply on a thoughtful comment about an industry problem their team faces, you gain far warmer entry than submitting a cold resume into an applicant tracking system. For specific workflows tailored to career moves, see our [visibility framework for finding hiring managers on LinkedIn without cold messaging](https://www.heyjunior.ai/blog/find-hiring-managers-linkedin-without-cold-messaging-2) and our guide on [how Junior helps job seekers network safely on LinkedIn](https://www.heyjunior.ai/blog/safe-job-seeker-networking-software).\n\n### Account safety risks from aggressive scraping tools\n\nIn an effort to automate reply tracking completely, some platforms run cloud-based scrapers that poll LinkedIn pages, notification feeds, and comment threads continuously from remote servers. Aggressive cloud scraping and robotic interaction bursts are among the fastest ways to trigger session challenges, temporary restrictions, or account warnings.\n\nAny tracking setup should respect natural pacing. Running automation locally on your own machine with human-like cadence, or pairing selective AI-assisted drafting with manual twice-weekly comment audits, preserves account safety while still capturing every reply that matters for pipeline.\n\n## Frequently asked questions about tracking target account replies on LinkedIn\n\n### Can LinkedIn Sales Navigator automatically tell me which target accounts replied to my comments?\n\nNo. Sales Navigator provides account and lead alerts for events such as job changes, company news, and new posts published by saved leads, yet it does not offer an attribution report showing which target accounts answered your comments, especially inside third-party creator threads. You can use Sales Navigator Saved Lead lists to find posts worth commenting on, then track actual replies using a lightweight comment-permalink log or engagement software.\n\n### How long should I wait before marking a target account comment as unanswered?\n\nGive every targeted comment at least 7 full days before closing it out as unanswered. While casual LinkedIn creators often reply within a few hours, operating executives, technical directors, and hiring managers routinely batch their LinkedIn reading across two or three days. Running a 48-hour check catches fast exchanges, while a 7-day sweep ensures you never miss late replies from busy decision-makers.\n\n### Should I send a DM if a target account only likes my comment without replying?\n\nIn most cases, no. A single reaction without a written reply is a weak signal that rarely justifies an immediate pitch or direct message. Unless you already have an active relationship or a genuinely relevant resource tied directly to something they posted recently, treat a like as early familiarity. Return to another relevant thread from that stakeholder or an ecosystem voice a week later with a sharper question to earn a real Level 2 or Level 3 reply first.\n\n## Turning reply tracking into a weekly compounding habit\n\nYou do not need an enterprise analytics suite to know whether your LinkedIn commenting is reaching the accounts you care about. You need a short Tier 1 account list, a habit of copying comment permalinks when you engage, a four-level signal scale that distinguishes polite likes from real dialogue, and two 15-minute audits on your calendar every week.\n\nWithin a single month of tracking which target accounts actually answer your comments, your behavior shifts naturally. You stop wasting mornings on crowded creator threads that only attract peers, double down on the specific operational problems that provoke real responses from buyers or hiring managers, and enter direct conversations with people who already recognize your name and perspective. That shift from unmeasured comment volume to tracked account reciprocity is what turns public visibility into reliable pipeline, interviews, and client relationships.", "created_at": "2026-12-28T17:49:22.472436+00:00", "updated_at": "2026-12-28T17:49:22.472445+00:00"};
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+    <script>
+        function looksLikeHtml(content) {
+            return /<\/?[a-z][\s\S]*>/i.test(content);
+        }
+
+        function escapeHtml(content) {
+            return content
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatPlainText(content) {
+            return content
+                .split(/\n{2,}/)
+                .map(paragraph => `<p>${escapeHtml(paragraph).replace(/\n/g, '<br>')}</p>`)
+                .join('');
+        }
+
+        // The page header already renders the title, so drop a leading H1 the CMS repeats in the body.
+        function stripLeadingTitle(content) {
+            if (looksLikeHtml(content)) {
+                return content.replace(/^\s*<h1\b[^>]*>[\s\S]*?<\/h1>\s*/i, '');
+            }
+            return content.replace(/^\s*#\s+[^\n]*\n+/, '');
+        }
+
+        function renderArticleBody(rawContent) {
+            const content = stripLeadingTitle((rawContent || '').trim()).trim();
+            if (!content) {
+                return '<p>This article has no content yet.</p>';
+            }
+
+            if (looksLikeHtml(content)) {
+                if (window.DOMPurify) {
+                    return window.DOMPurify.sanitize(content);
+                }
+                return content;
+            }
+
+            if (window.marked) {
+                const markdownHtml = window.marked.parse(content, {
+                    gfm: true,
+                    breaks: true,
+                    mangle: false,
+                    headerIds: true
+                });
+                if (window.DOMPurify) {
+                    return window.DOMPurify.sanitize(markdownHtml);
+                }
+                return markdownHtml;
+            }
+
+            return formatPlainText(content);
+        }
+
+        function createShareButtons(url, title, position) {
+            const encodedUrl = encodeURIComponent(url);
+            const encodedTitle = encodeURIComponent(title);
+            
+            const buttons = [
+                {
+                    name: 'LinkedIn',
+                    url: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
+                    icon: '<svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>'
+                },
+                {
+                    name: 'X',
+                    url: `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`,
+                    icon: '<svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>'
+                },
+                {
+                    name: 'Facebook',
+                    url: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
+                    icon: '<svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>'
+                },
+                {
+                    name: 'WhatsApp',
+                    url: `https://api.whatsapp.com/send?text=${encodedTitle}%20${encodedUrl}`,
+                    icon: '<svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>'
+                },
+                {
+                    name: 'Reddit',
+                    url: `https://reddit.com/submit?url=${encodedUrl}&title=${encodedTitle}`,
+                    icon: '<svg viewBox="0 0 24 24"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.688-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/></svg>'
+                },
+                {
+                    name: 'Email',
+                    url: `mailto:?subject=${encodedTitle}&body=${encodedUrl}`,
+                    icon: '<svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>'
+                }
+            ];
+
+            let html = `<div class="share-row ${position === 'top' ? 'top-share' : ''}">`;
+            
+            buttons.forEach(btn => {
+                html += `<a href="${btn.url}" target="_blank" rel="noopener noreferrer" class="share-button" data-cta="share-${position}-${btn.name.toLowerCase()}">
+                    ${btn.icon} ${btn.name}
+                </a>`;
+            });
+
+            html += `<button class="share-button" onclick="navigator.clipboard.writeText('${url.replace(/'/g, "\\'")}'); alert('Link copied to clipboard!');" data-cta="share-${position}-copy">
+                <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg> Copy Link
+            </button>`;
+
+            if (navigator.share) {
+                html += `<button class="share-button" onclick="navigator.share({title: '${title.replace(/'/g, "\\'")}', url: '${url.replace(/'/g, "\\'")}'}).catch(console.error);" data-cta="share-${position}-native">
+                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg> Share
+                </button>`;
+            }
+
+            html += `</div>`;
+            return html;
+        }
+
+        document.addEventListener('DOMContentLoaded', async function() {
+            const container = document.getElementById('article-content');
+            
+            try {
+                let post;
+                
+                // If we have injected data (static page), use it directly
+                if (window.__INITIAL_ARTICLE_DATA__) {
+                    post = window.__INITIAL_ARTICLE_DATA__;
+                } else {
+                    // Otherwise, we are on the dynamic route, fetch from API
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const slug = urlParams.get('slug');
+                    
+                    if (!slug) {
+                        throw new Error('Article not found.');
+                    }
+                    
+                    // Redirect to the new static URL format
+                    window.location.replace(`/blog/${slug}/`);
+                    return;
+                }
+                
+                document.title = `${post.title} - Junior`;
+                
+                const date = new Date(post.published_at).toLocaleDateString();
+                const assetRoot = window.__INITIAL_ARTICLE_DATA__ ? '../../' : '';
+                const ctaSrc = 'blog-' + String(post.slug || 'article').replace(/[^a-z0-9-]/gi, '').slice(0, 60);
+                const isJobSeekerPost = /(job|recruit|hiring|career|resume|interview|candidate|applicant|sonara)/i
+                    .test((post.slug || '') + ' ' + (post.title || ''));
+                const tryItHref = assetRoot + 'try-it.html?goal=' + (isJobSeekerPost ? 'jobs' : 'sales') + '&src=' + encodeURIComponent(ctaSrc);
+                const trialHref = isJobSeekerPost
+                    ? assetRoot + 'register.html?src=' + encodeURIComponent(ctaSrc) + '&audience=jobseeker&identity=personal'
+                    : assetRoot + 'register.html?plan=enterprise&src=' + encodeURIComponent(ctaSrc) + '&audience=company&identity=company';
+                const navTrial = document.getElementById('article-nav-trial');
+                if (navTrial && isJobSeekerPost) {
+                    navTrial.href = assetRoot + 'register.html?src=article-nav&audience=jobseeker&identity=personal';
+                }
+                
+                const safeTitle = escapeHtml(post.title || '');
+                let html = `
+                    <header class="article-header">
+                        <h1 class="article-title">${safeTitle}</h1>
+                        <div class="article-meta">Published on ${date}</div>
+                    </header>
+                `;
+
+                const shareUrl = window.location.origin + window.location.pathname;
+                html += createShareButtons(shareUrl, post.title, 'top');
+                
+                if (post.featured_image_url) {
+                    html += `<img src="${escapeHtml(post.featured_image_url)}" alt="${safeTitle}" class="article-featured-image">`;
+                }
+                
+                html += `
+                    <div class="article-content">
+                        ${renderArticleBody(post.content)}
+                    </div>
+                    <aside class="article-cta" aria-label="Try Junior">
+                        <h2>${isJobSeekerPost ? 'See what Junior would say on a recruiter or hiring manager post' : 'See what Junior would say on a post from your market'}</h2>
+                        <p>${isJobSeekerPost ? 'Paste a real LinkedIn post and get the comment Junior would write for your job search. No login needed.' : 'Paste a real LinkedIn post and get the comment Junior would write for your business. No login needed.'}</p>
+                        <div class="article-cta-actions">
+                            <a href="${tryItHref}" class="primary-button" data-cta="article-cta-try-it">See a sample comment</a>
+                            <a href="${trialHref}" class="article-cta-secondary" data-cta="article-cta-trial">Start a 14-day free trial</a>
+                        </div>
+                        <p class="article-cta-fine">14 days free on every plan. Card required, $0 today, cancel anytime.</p>
+                    </aside>
+                `;
+                
+                html += createShareButtons(shareUrl, post.title, 'bottom');
+                
+                container.innerHTML = html;
+            } catch (err) {
+                container.innerHTML = `<p>${err.message}</p>`;
+                console.error(err);
+            }
+        });
+    </script>
+</body>
+</html>
