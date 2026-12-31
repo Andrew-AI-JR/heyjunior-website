@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn a 20-second, 4-pass framework to edit AI LinkedIn comments. Strip synthetic phrasing, inject real context, and sound authentic without wasting time.">
+    <title>How to edit an AI-written LinkedIn comment so it sounds like you - Junior</title>
+    <link rel="stylesheet" href="../../css/styles.css?v=20261005-cro">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script defer src="../../js/analytics.js?v=20261124-ref"></script>
+    <script src="../../js/api-config.js"></script>
+    <style>
+        .article-container {
+            max-width: 860px;
+            margin: 48px auto;
+            padding: 0 20px;
+        }
+        .article-header {
+            margin-bottom: 32px;
+        }
+        .article-cta {
+            margin: 40px 0 8px;
+            padding: 28px;
+            border-radius: 14px;
+            background: #EEF7FD;
+            border: 1px solid #DCE6EE;
+        }
+        .article-cta h2 { margin: 0 0 8px; font-size: 1.4rem; line-height: 1.25; color: #0B0F14; }
+        .article-cta p { margin: 0 0 16px; color: #5B6674; line-height: 1.6; }
+        .article-cta-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 12px; }
+        .article-cta-secondary { color: #255DB8; font-weight: 700; }
+        .article-cta .article-cta-fine { margin: 0; font-size: 0.88rem; }
+        .article-title {
+            font-size: clamp(2rem, 3vw, 2.9rem);
+            margin-bottom: 14px;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            color: #020617;
+        }
+        .article-meta {
+            color: #64748b;
+            font-size: 0.97rem;
+            font-weight: 500;
+        }
+        .article-featured-image {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            margin-bottom: 32px;
+        }
+        .article-content {
+            max-width: 72ch;
+            font-size: clamp(1.06rem, 1.2vw, 1.2rem);
+            line-height: 1.85;
+            color: #1f2937;
+        }
+        .article-content > *:first-child {
+            margin-top: 0;
+        }
+        .article-content > *:last-child {
+            margin-bottom: 0;
+        }
+        .article-content h2 {
+            margin-top: 2.1em;
+            margin-bottom: 0.8em;
+            line-height: 1.25;
+            letter-spacing: -0.01em;
+            color: #020617;
+        }
+        .article-content h3 {
+            margin-top: 1.7em;
+            margin-bottom: 0.65em;
+            line-height: 1.3;
+            letter-spacing: -0.005em;
+            color: #1e293b;
+        }
+        .article-content h4 {
+            margin-top: 1.4em;
+            margin-bottom: 0.55em;
+            line-height: 1.35;
+            color: #334155;
+        }
+        .article-content p {
+            margin: 0 0 1.3em;
+        }
+        .article-content ul,
+        .article-content ol {
+            margin: 0 0 1.3em 1.35em;
+            padding: 0;
+        }
+        .article-content li {
+            margin-bottom: 0.45em;
+        }
+        .article-content strong {
+            color: #0B0F14;
+        }
+        .article-content a {
+            color: #255DB8;
+            text-decoration-thickness: 0.08em;
+            text-underline-offset: 0.16em;
+        }
+        .article-content blockquote {
+            margin: 0 0 1.5em;
+            padding: 0.9em 1.1em;
+            border-left: 4px solid #94a3b8;
+            color: #334155;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+        .article-content pre {
+            overflow-x: auto;
+            padding: 14px;
+            border-radius: 8px;
+            background: #0B0F14;
+            color: #e2e8f0;
+            margin-bottom: 1.5em;
+            font-size: 0.93em;
+            line-height: 1.6;
+        }
+        .article-content code {
+            font-family: Consolas, "SFMono-Regular", Menlo, Monaco, monospace;
+            font-size: 0.95em;
+            background: #f1f5f9;
+            padding: 0.12em 0.35em;
+            border-radius: 4px;
+        }
+        .article-content pre code {
+            background: transparent;
+            padding: 0;
+        }
+        .article-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.5em;
+            display: block;
+            overflow-x: auto;
+        }
+        .article-content th,
+        .article-content td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .article-content th {
+            background: #f8fafc;
+            color: #0B0F14;
+        }
+        .article-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin: 0.6em 0 1.3em;
+        }
+        .article-content hr {
+            border: none;
+            border-top: 1px solid #e2e8f0;
+            margin: 2em 0;
+        }
+        .article-content figure {
+            margin: 0 0 1.5em;
+        }
+        .article-content figcaption {
+            color: #64748b;
+            font-size: 0.92em;
+            margin-top: 0.55em;
+        }
+        .article-loading {
+            text-align: center;
+            padding: 40px;
+            color: #64748b;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #2F6FD6;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .share-row {
+            display: flex;
+            gap: 12px;
+            margin: 24px 0;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .share-row.top-share {
+            margin-top: 16px;
+            margin-bottom: 0;
+        }
+        .share-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-decoration: none;
+            color: #334155;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .share-button:hover {
+            background: #e2e8f0;
+            color: #0B0F14;
+            border-color: #cbd5e1;
+            text-decoration: none;
+        }
+        .share-button svg {
+            width: 16px;
+            height: 16px;
+            margin-right: 8px;
+            fill: currentColor;
+        }
+        @media (max-width: 768px) {
+            .article-container {
+                margin: 28px auto;
+                padding: 0 16px;
+            }
+            .article-header {
+                margin-bottom: 24px;
+            }
+            .article-content {
+                font-size: 1.04rem;
+                line-height: 1.75;
+            }
+            .article-content table {
+                font-size: 0.93rem;
+            }
+            .article-content pre {
+                padding: 12px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/brand.css?v=20261111-pop2">
+
+    <link rel="canonical" href="https://heyjunior.ai/blog/edit-ai-linkedin-comment/">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://heyjunior.ai/blog/edit-ai-linkedin-comment/">
+    <meta property="og:title" content="How to edit an AI-written LinkedIn comment so it sounds like you">
+    <meta property="og:description" content="Learn a 20-second, 4-pass framework to edit AI LinkedIn comments. Strip synthetic phrasing, inject real context, and sound authentic without wasting time.">
+    <meta property="og:image" content="https://assets.bevisible.app/featured-images/j57ercfwhg0fxcfb2pmmtdjh8s8mz5h4/how-to-edit-an-ai-written-linkedin-comment-so-it-s-1798478282051-4fc22u.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://heyjunior.ai/blog/edit-ai-linkedin-comment/">
+    <meta name="twitter:title" content="How to edit an AI-written LinkedIn comment so it sounds like you">
+    <meta name="twitter:description" content="Learn a 20-second, 4-pass framework to edit AI LinkedIn comments. Strip synthetic phrasing, inject real context, and sound authentic without wasting time.">
+    <meta name="twitter:image" content="https://assets.bevisible.app/featured-images/j57ercfwhg0fxcfb2pmmtdjh8s8mz5h4/how-to-edit-an-ai-written-linkedin-comment-so-it-s-1798478282051-4fc22u.png">
+    
+</head>
+<body data-page="article" class="i18n-ready">
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="../../index.html"><img src="../../images/junior-logo.png" alt="Junior Logo" class="logo-img"></a>
+            </div>
+            <button class="mobile-menu-toggle" aria-label="Toggle mobile menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <div class="nav-group">
+                    <li><a href="index.html#use-cases">Use Cases</a></li>
+                    <li><a href="index.html#features">Features</a></li>
+                    <li><a href="../../why-commenting-works.html">Why Commenting Works</a></li>
+                    <li><a href="../../blog.html">Blog</a></li>
+                    <li><a href="../../try-it.html">Try It</a></li>
+                    <li><a href="help.html">Help</a></li>
+                </div>
+                <div class="nav-actions">
+                    <li><a href="register.html?src=article-nav&amp;audience=company&amp;identity=personal" class="cta-button" id="article-nav-trial">Start free trial</a></li>
+                    <li><a href="portal.html" class="nav-login-link">Login</a></li>
+                </div>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="article-container" style="padding-top: 120px;">
+        <a href="../../blog.html" class="back-link">← Back to Blog</a>
+        
+        <div id="article-content">
+            <div class="article-loading">Loading article...</div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Junior. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        window.__INITIAL_ARTICLE_DATA__ = {"id": 207, "slug": "edit-ai-linkedin-comment", "title": "How to edit an AI-written LinkedIn comment so it sounds like you", "excerpt": "Learn a 20-second, 4-pass framework to edit AI LinkedIn comments. Strip synthetic phrasing, inject real context, and sound authentic without wasting time.", "featured_image_url": "https://assets.bevisible.app/featured-images/j57ercfwhg0fxcfb2pmmtdjh8s8mz5h4/how-to-edit-an-ai-written-linkedin-comment-so-it-s-1798478282051-4fc22u.png", "published_at": "2026-12-31T17:06:00+00:00", "content": "# How to edit an AI-written LinkedIn comment so it sounds like you\n\nOpen any active B2B thread on LinkedIn and you can spot the unedited AI comments in less than two seconds. They almost always follow the same tidy three-beat formula: enthusiastic validation of the author, a neat paraphrase of the post's main point, and a polite open-ended question designed to invite engagement. On paper, nothing about that comment is grammatically wrong. In practice, founders, hiring managers, and buyers scroll past it without blinking because it carries zero evidence that a real person read the post and thought about it.\n\nMost guides covering the best AI tools for LinkedIn commenting obsess over speed. They compare how fast a browser extension or chatbot can generate a reply, then stop right where the real work begins. Generation gets you onto the page in three seconds. Editing is the 20-second step that decides whether a prospect clicks your profile, a recruiter remembers your name, or the post author silently classifies you as noise.\n\nYou do not need to abandon AI drafting to protect your voice. You need a repeatable editing pass that strips out synthetic phrasing, injects one slice of real context, and matches the social temperature of the thread. Below is the exact workflow for turning stiff AI drafts into comments that sound like you wrote them between meetings, along with before-and-after rewrites, prompt fixes, and live post-edit mechanics on LinkedIn.\n\n## Why AI-written LinkedIn comments sound artificial right out of the box\n\nBefore you can fix an AI draft quickly, it helps to see why language models produce that recognizable LinkedIn cadence in the first place. When an AI reads a post in isolation, it has no access to your week, your deals, your technical scars, or your actual relationship with the author. To look helpful without risking a wrong factual claim, the model defaults to safe agreement.\n\n### The \"validate, summarize, ask\" reflex\n\nDefault AI comment generators rely on a structural crutch that experienced LinkedIn users recognize immediately:\n\n> \"Spot on, Marcus! Shifting outbound focus from volume to relevance is becoming more important than ever in noisy markets. How has your team measured the impact of that change on reply rates?\"\n\nLook at why this fails. Marcus already knows what his post said, so summarizing it back to him adds nothing. The question at the end looks thoughtful, yet it feels like a survey prompt rather than genuine curiosity from a peer. If three other people in the thread used similar tools, Marcus's comment section turns into an echo chamber of polite paraphrases.\n\n### Synthetic rhythm and zero skin in the game\n\nEven when you instruct a model to \"sound casual\" or \"avoid buzzwords,\" unedited drafts still give themselves away through sentence symmetry. Models love balanced pairs (\"not just X, but Y\"), tidy triads, inflated transitional verbs, and upbeat sign-offs. Human comments in a live feed are far more uneven. We leave out the preamble, use contractions, jump straight to a weird edge case, or write one blunt sentence followed by a quick story.\n\nHere is the contrarian reality most comment-tool comparisons miss: **short, slightly imperfect disagreement or a single concrete detail beats a polished four-sentence summary every single time.** Readers on LinkedIn do not distrust AI comments because the vocabulary is too advanced. They distrust them because the commenter clearly had nothing at stake. Once you realize your job as an editor is to put a real stake back into the reply, editing gets dramatically faster.\n\n## The 20-second, 4-pass framework to edit an AI LinkedIn comment\n\nYou should not spend five minutes wordsmithing a LinkedIn comment. If editing takes longer than writing from scratch, the tool is slowing you down. The trick is running four fast, mechanical passes in a fixed order so you never stare at a blinking cursor wondering what feels off.\n\n![Diagram showing the 4-pass framework for editing an AI LinkedIn comment in 20 seconds.](https://assets.bevisible.app/inline-images/j57ercfwhg0fxcfb2pmmtdjh8s8mz5h4/inline-1-1798478247935-4gmott.png)\n### Pass 1: Cut the throat-clearing and mirror-summary\n\nRead the first sentence of the AI draft. In roughly 80% of unedited outputs, the first sentence is either empty praise (\"Great breakdown!\", \"Love this perspective!\", \"Couldn't agree more!\") or a restatement of the author's thesis. Highlight that opening sentence and delete it.\n\nOccasionally you genuinely want to acknowledge the author, especially if they shared a vulnerable failure or a hard-won milestone. If you keep an opener, replace the generic cheerleading with the exact line or idea that caught your eye. Moving from \"Great post on onboarding!\" to \"Your point about day-14 check-ins caught me off guard\" takes three seconds and proves you actually read past the hook.\n\n### Pass 2: Inject one piece of earned specificity\n\nNext, look for the softest, most abstract sentence in the draft. It usually contains words like \"strategy,\" \"alignment,\" \"culture,\" \"consistency,\" or \"mindset.\" Swap that abstraction for one concrete artifact from your real work:\n\n- **For sales reps and founders:** Swap \"building trust early matters\" for \"we saw cold replies drop in half once prospects started checking our public replies before booking.\"\n- **For job seekers:** Swap \"adaptability is key on small teams\" for \"on my last five-person product team, rewriting the deployment checklist saved us four hours every Friday.\"\n- **For consultants and agencies:** Swap \"messaging needs to match the buyer\" for \"when we audited 30 client profiles last quarter, almost every bottleneck was at the handoff from comment to DM, not post reach.\"\n\nYou do not need proprietary data or confidential client numbers. A timeframe, a tool constraint, a team size, or a common mistake you just dealt with is enough to anchor the comment in reality.\n\n### Pass 3: Shift the persona and break the cadence\n\nMost LinkedIn comment editors let you pick a tone like \"professional\" or \"friendly,\" yet tone sliders rarely fix flat rhythm. Instead of changing adjectives, decide what role you are playing in that specific thread. Three personas cover almost every networking goal:\n\n1. **The Practitioner (adds a tactical footnote):** You agree with the direction of the post and share the small step that makes it work in practice.\n2. **The Friendly Challenger (adds a boundary condition):** You validate the core idea for one scenario, then politely point out where it breaks down for another company size, budget, or industry.\n3. **The Connector (bridges context, especially when tagged):** When a colleague or client tags you in a thread, AI drafts often sound oddly formal, as if you are addressing a stranger. Switch to direct, conversational shorthand, answer the narrow question you were tagged for, and pass the mic back cleanly.\n\nAs you apply the stance, read the sentence lengths. If every sentence runs 16 to 20 words, split one in half or trim the last clause so the comment lands on a crisp, four-to-eight-word finish.\n\n### Pass 4: Run the out-loud test and strip hidden formatting artifacts\n\nRead the edited comment silently at normal speaking speed. Anywhere your mental voice stumbles over an overly formal connector (\"that being said,\" \"moreover,\" \"ultimately,\" \"in addition\"), swap it for plain speech or delete the transition altogether. Check the punctuation too: one exclamation point is plenty, and most strong B2B comments need zero.\n\nFinally, do a quick formatting sanity check if you drafted the comment in an external chatbot or web rewriter and pasted it into LinkedIn. Copying from browser-based editors and rich-text wrappers occasionally brings along invisible characters, including zero-width non-breaking spaces (Unicode `U+FEFF`, often flagged as character `65279`), weird line breaks, or stray smart spacing that breaks mentions and makes text wrap awkwardly in LinkedIn's feed. If you paste from an external tool, paste as plain text (`Ctrl+Shift+V` on Windows or `Cmd+Shift+V` on Mac), or draft inside a clean workspace that outputs plain UTF-8 characters directly.\n\n## Before-and-after rewrites: turning robotic drafts into real conversations\n\nAbstract advice is easy to nod along with and hard to apply when you have twelve open tabs. Below are four realistic LinkedIn scenarios spanning sales, job searching, agency management, and founder commentary. Each shows a typical raw AI draft, why a careful reader would tune it out, and how a 20-second edit changes the outcome.\n\n### Scenario 1: B2B sales rep replying to a target VP of Marketing\n\n**The post:** A VP of Marketing writes about pausing paid search campaigns for 60 days to test whether organic demand and partner referrals hold pipeline steady.\n\n> **Raw AI draft:** \"Bold move pausing paid search! It takes real conviction to test organic channels when leadership wants predictable pipeline. Tracking attribution across partner referrals can definitely be tricky, though. What early signals are you watching during the 60-day window?\"\n\n**What gives it away:** The classic \"Bold move! + validation + generic question\" arc. Dozens of SDRs leave variants of this exact reply on executive posts every morning. It signals zero familiarity with how marketing attribution actually breaks during a channel freeze.\n\n> **Edited version:** \"Curious how you are handling branded search in that 60-day pause. Every time we worked with a team that turned off paid completely, direct traffic absorbed part of the drop and made organic look healthier than it was until week six. Are you keeping a tiny branded campaign live as a control, or cutting all of it?\"\n\n**Why the edit works:** It drops the cheerleading, introduces a specific technical catch (branded search muddying direct traffic by week six), and asks a question only someone who has seen paid-to-organic transitions would ask. If you want to turn interactions like this into real sales conversations without flooding inboxes, pair this editing habit with a structured commenting workflow like the one outlined in our guide on [building pipeline using LinkedIn comments](https://www.heyjunior.ai/blog/build-pipeline-linkedin-comments).\n\n### Scenario 2: Job seeker commenting on a hiring manager's post\n\n**The post:** An Engineering Manager shares why they stopped using take-home coding tests and switched to 45-minute live pairing sessions on real bugs from old tickets.\n\n> **Raw AI draft:** \"Couldn't agree more! Live pairing gives such a better window into how someone actually collaborates and thinks through ambiguity compared to isolated take-home assignments. Candidates definitely appreciate respecting their weekend time too. How do you keep nerves from distorting the signal during the 45 minutes?\"\n\n**What gives it away:** It reads like an HR summary rather than an engineer who has actually survived both interview formats. It also asks a generic question that dozens of other commenters will ask.\n\n> **Edited version:** \"Using old real tickets makes all the difference here. In my last interview loop, the pairing prompt was a weird authentication edge case from three sprints earlier, and seeing how the interviewer actually reacted when I asked to check the logs told me way more about the team than the codebase did. Do you let candidates steer the debugging tools, or keep everyone in a shared browser environment?\"\n\n**Why the edit works:** It grounds the comment in a concrete candidate experience (checking logs on a real past bug) and frames interviewing as a two-way signal. Hiring managers notice thoughtful candidates who speak like peers rather than applicants begging for attention. Job seekers looking to build visibility before an opening even hits a job board can pair this approach with safe discovery habits covered in [how Junior helps job seekers network safely on LinkedIn](https://www.heyjunior.ai/blog/safe-job-seeker-networking-software) and our framework on [finding hiring managers on LinkedIn without cold messaging](https://www.heyjunior.ai/blog/find-hiring-managers-linkedin-without-cold-messaging-2).\n\n### Scenario 3: Agency consultant responding when tagged in a client thread\n\n**The post:** A founder posts about struggling to get consistent replies on LinkedIn outbound, and a mutual connection tags you in the comments asking for your take.\n\n> **Raw AI draft:** \"Thanks for the tag, Elena! Great question here. Most outbound struggles come down to targeting the wrong ICP or leading with a pitch too early instead of warming up the relationship first. Happy to share a few frameworks if helpful!\"\n\n**What gives it away:** Calling out \"Thanks for the tag!\" followed by textbook advice and a thinly veiled \"DM me for frameworks\" CTA makes an agency owner look automated right when a warm referral handed them the floor.\n\n> **Edited version:** \"Appreciate the loop-in, Elena. Usually when I look under the hood of a stalled LinkedIn push, the targeting is actually fine\u2014the bottleneck is that buyers check the sender's last three posts or comments before accepting, and see nothing recent. Two weeks of sharp public replies on industry threads tends to lift cold acceptance rates more than rewriting the DM sequence.\"\n\n**Why the edit works:** It speaks directly to a real diagnostic pattern (\"look under the hood\"), names a testable bottleneck, and gives the answer publicly without a sales hook. If you run client visibility across multiple executive profiles, keeping each voice distinct gets much harder at scale; our framework on [tools to manage LinkedIn commenting for multiple clients](https://www.heyjunior.ai/blog/tools-manage-linkedin-commenting-multiple-clients) breaks down how agencies avoid cross-contaminating client voices.\n\n### Scenario 4: Founder replying to an industry contrarian take\n\n**The post:** A SaaS founder argues that customer success teams should never own upsell quotas because it destroys advisory trust.\n\n> **Raw AI draft:** \"Such an important debate in SaaS right now. Splitting retention from expansion definitely preserves trust with the customer, though it can introduce friction if the AE handoff isn't seamless. Curious where you draw the line for smaller accounts where two owners don't make financial sense.\"\n\n**What gives it away:** Every clause hedges. It says \"definitely X, though Y\" and avoids taking any actual stance of its own.\n\n> **Edited version:** \"I used to believe this completely until we hit $2M ARR and watched our AEs drop expansion follow-ups the second new-logo targets went up. Splitting CS and upsells works great when ACV justifies a dedicated account manager; under $15k ACV, it mostly created confused customers wondering who to email for a seat add-on.\"\n\n**Why the edit works:** It commits to a real threshold ($2M ARR, $15k ACV), admits a past belief that changed, and explains the tradeoff from the customer's perspective.\n\n### A quick field example: why half the volume with real edits wins\n\nConsider how this plays out in an ordinary sales week. Picture an account executive selling workflow software who tried an auto-commenting browser extension for three weeks, pushing 15 AI-drafted compliments a day onto target accounts' feeds. Technically, her activity dashboard looked impressive. In reality, she booked zero meetings from comments and watched one target CMO quietly remove a connection after an AI reply praised a post about a tough restructuring as \"an inspiring leadership pivot.\"\n\nShe reset the workflow completely. Instead of auto-publishing 15 unedited comments, she cut her target list to six posts per morning from active buyers, kept AI drafting only to summarize long posts and propose an initial angle, and spent two minutes total editing each batch using the four-pass method above. Every edited comment added one objection she had heard on a recent discovery call or one metric caveat. Within ten days, three target directors replied directly in the threads, and two accepted follow-up connection requests referencing the public exchange. Lower volume, zero cringe, measurable replies.\n\n## How to prompt and configure AI tools so you edit less\n\nEditing gets tedious when the first draft starts miles away from your voice. Whether you use a general assistant or a specialized LinkedIn platform, thirty seconds of setup cuts your per-comment editing time in half.\n\n![Side-by-side comparison between a generic AI prompt and a context-anchored prompt setup for LinkedIn replies.](https://assets.bevisible.app/inline-images/j57ercfwhg0fxcfb2pmmtdjh8s8mz5h4/inline-2-1798478247476-yevusk.png)\n### Fix the three root causes in your custom instructions\n\nIf you rely on general AI assistants like ChatGPT, Claude, or Gemini to draft or rewrite comments, stop pasting a LinkedIn post with a generic prompt like \"Write a thoughtful comment on this.\" Give the model a persistent system instruction or reusable project prompt built around three constraints:\n\n1. **Supply a real bio and point of view, not a job title.** Tell the model what you actually work on, what opinions you hold strongly, and who you are trying to reach. A \"B2B marketer\" sounds generic; \"I run demand gen for seed-stage dev tools and dislike gated PDFs\" gives the draft immediate backbone.\n2. **Ban structural clich\u00e9s explicitly.** Instruct the model: never open with praise (\"Great post,\" \"Love this,\" \"Spot on\"), never summarize the author's post back to them, never end with a broad question unless asked, and keep the reply between one and three sentences.\n3. **Feed it one personal note per post.** Before hitting generate, type a seven-word seed alongside the pasted post, such as \"mention how this failed at my last agency\" or \"disagree gently about enterprise timelines.\" When you supply the kernel of truth, the AI handles the phrasing while you supply the brain.\n\nIf you want a structured way to audit whether an AI assistant or platform can genuinely hold your voice before rolling it out across your workflow, walk through our [evaluation checklist for automated ways to reply to LinkedIn posts in your voice](https://www.heyjunior.ai/blog/automated-ways-to-reply-to-linkedin-posts-in-my-voice-evaluation-checklist).\n\n### Comparing AI commenting workflows by editing friction and safety\n\nNot every tool puts the editing step in the same place. Browser extensions sit directly under LinkedIn posts to eliminate tab-switching, though security researchers and LinkedIn practitioners consistently warn that you should scrutinize extension permissions and still edit every single suggestion ([Blabla](https://blabla.ai/blog/linkedin-comment-ai)). Meanwhile, cloud-based commenting tools vary widely between human-in-the-loop review queues\u2014such as Taplio or LigoSocial, which let you approve or tweak drafts before posting\u2014and fully automated auto-commenters that publish straight to feeds ([Oppora AI](https://oppora.ai/blog/linkedin-auto-commenter/), [Success.ai](https://www.success.ai/ai-tools/linkedin-comment-ai)).\n\n| Workflow type | How editing happens | Tab-switching friction | Account safety risk | Typical editing load |\n| :--- | :--- | :--- | :--- | :--- |\n| **General AI chat (ChatGPT, Claude, Gemini)** | Copy post out, prompt, edit in chat or paste-and-edit in LinkedIn | High (constant switching) | Very low (manual posting) | Medium to high unless custom-prompted |\n| **In-feed browser extension** | Generates inside comment box; edit inline before clicking Post | Very low (in-feed) | Medium (depends on DOM injection and permissions) | High (often ignores user bio and leans clich\u00e9) |\n| **Cloud auto-commenter (fully automated)** | Often skipped or bulk-approved in a remote queue | Low | High (cloud session risk and unedited spam) | Zero if skipped, which hurts reputation |\n| **Desktop app that posts within your rules (such as Junior)** | You set your background, goal, tone and daily limit first; every comment then shows up in an activity log where you can edit or delete it | Low (one activity log) | Lower, never zero (runs on your own computer at a human pace) | Low once your setup is right, plus a quick daily check |\n\nWhere a tool runs, and when you get to edit, matters for two separate reasons: **account integrity and brand reputation.** Cloud tools that run headless browser sessions from remote servers and spray unedited comments risk triggering LinkedIn's automated-activity safeguards while tarnishing your name in public feeds.\n\nThis is why tools like [Junior](https://www.heyjunior.ai/) are built around a different architecture. Instead of running from a shared cloud server, Junior runs on your own computer and posts at a human pace, within the settings and daily limit you choose. It surfaces relevant discussions for your goals\u2014whether you are hunting for interviews, nurturing B2B pipeline, or managing founder visibility\u2014and writes each comment from your background, your goal and the post itself. It does not ask you to approve comments one by one, so most of your editing happens up front, in how you describe your voice. Every posted and skipped comment then appears in the Activity tab with a link to LinkedIn, where you can still edit or delete it. You can compare this approach against other market options in our [2026 selection framework for the best LinkedIn automation tool for engagement](https://www.heyjunior.ai/blog/best-linkedin-automation-tool-engagement) and our broader breakdown of [AI tools to generate personalized LinkedIn replies](https://www.heyjunior.ai/blog/ai-tools-personalized-linkedin-replies-framework).\n\n## Editing an AI comment after you hit post (LinkedIn mechanics and damage control)\n\nSometimes you move too fast. You paste a draft, click Post, and three seconds later spot an awkward phrasing, an AI hallucination about a chart you didn't expand, or a stray formatting glitch. Knowing LinkedIn's live editing mechanics helps you clean it up without making things look worse.\n\n### How to edit a live comment in your LinkedIn feed\n\n1. Locate your comment directly beneath the post in your feed or through your recent activity tab on your profile.\n2. Click the **three-dot icon (`...`)** to the right of your comment text.\n3. Select **Edit** from the dropdown menu.\n4. Make your revisions directly in the inline text field\u2014strip the AI opener, fix the missing detail, or remove any broken tagging\u2014and click **Save Changes**.\n\nKeep one social rule in mind: once saved, LinkedIn displays a small `(Edited)` label next to your timestamp. For fixing a typo, tightening a clunky clause, or removing a generic sentence within the first couple of minutes, nobody cares about that label.\n\n### When to edit vs. delete and repost\n\nThere is a practical line between an edit and a clean reset:\n\n- **Edit in place** when the core point stays the same and the author has not yet replied or reacted to a specific angle you are about to reverse.\n- **Delete and write fresh** when the AI hallucinated details from a carousel, PDF document, or video you didn't actually inspect. Many browser extensions and copy-paste workflows only scrape the text caption above a post; if the post's real point lived inside Slide 4 of a carousel or a 40-second video clip, an unedited text-only draft can embarrass you fast. Deleting the misfire and leaving a concise, accurate reply beats leaving a Frankenstein edit.\n- **Reply to yourself instead** when someone already liked or responded to your original comment and you simply want to add a missing caveat or clarify a point without making the existing thread look confusing.\n\n### Handling the \"tagged in\" edit edge case\n\nWatch out for `@mentions` when editing live LinkedIn comments. If you drafted your comment in an external AI window and included someone's name, pasting it into LinkedIn does not automatically create an active mention tag. During your pre-post or live edit, backspace the last few letters of the person's name and select their profile from LinkedIn's live dropdown so the notification actually fires\u2014especially if you are looping in a colleague or replying to someone who tagged you.\n\n## Common mistakes that still give away an edited AI comment\n\nEven disciplined professionals fall into a few sneaky editing traps where they fix the opening sentence yet leave an AI fingerprint somewhere else in the comment. Watch for these four giveaways during your final scan.\n\n### 1. Leaving the tidy wrap-up sentence at the end\n\nMany editors carefully rewrite the first two lines, inject a real example, and then leave the AI's final sentence untouched because it sounds polite. Sentences like \"It will be fascinating to see how teams adapt to this shift over the coming year\" or \"Ultimately, balancing speed and authenticity is what wins long-term\" act like flashing neon signs saying an LLM wrote the closer. Human commenters stop once they have made their point. Delete the summary bow.\n\n### 2. Smoothing the edge out of your own edit\n\nAnother common mistake happens when people run an AI rewrite *twice*\u2014first to generate a comment, then again through a \"Make it more professional\" prompt to polish it. Double-washing strips away personality. \"Professional style\" on LinkedIn does not mean sounding like a press release; it means sounding like a competent adult who respects the reader's time. Keep your natural verbs (\"broke,\" \"stalled,\" \"tested,\" \"fixed\") instead of letting a second AI pass upgrade them to \"encountered friction\" or \"implemented a solution.\"\n\n### 3. Ignoring the rest of the comment section\n\nAI tools read the original post, not the 24 comments already sitting underneath it. If the top six replies already made the exact same observation\u2014or if the post author already clarified a key number in reply to Comment #2\u2014posting an AI-generated comment that repeats Comment #1 makes you look oblivious. Glance at the top two visible comments before posting. Often a quick edit to build on an existing sub-thread (\"Piggybacking on what Priya noted above about onboarding delays...\") gets far more traction than starting a disconnected top-level comment.\n\n### 4. Matching the wrong emotional temperature\n\nUnedited AI models struggle with subtle emotional register. If a founder posts candidly about shutting down a startup or laying off a third of their team, a chipper AI comment praising their \"resilience and exciting next chapter\" lands poorly. Likewise, if someone posts a light, self-deprecating joke about a marketing flop, writing three solemn paragraphs of strategic advice misses the room. Before posting, ask yourself one question: *Would I say these exact words out loud to this person across a coffee table?* If the answer is no, cut half the words and soften the tone until it fits the moment.\n\n## Frequently asked questions about editing AI LinkedIn comments\n\n### What are the best AI tools for LinkedIn commenting if I want to edit before posting?\n\nThe best options fall into two camps depending on how much volume you handle. If you only leave two or three comments a day, general assistants like ChatGPT, Claude, or Gemini paired with a custom voice prompt give you full control as long as you copy, edit, and post manually. If commenting is a daily pipeline, hiring, or client-visibility channel, choose between a tool with a review queue and one you can configure tightly before it posts. Platforms like Taplio and LigoSocial emphasize review queues and context drafting ([Oppora AI](https://oppora.ai/blog/linkedin-auto-commenter/)), while [Junior](https://www.heyjunior.ai/) takes the second route: it runs on your own computer, finds relevant conversations, and posts comments written from your background and goal within your daily limit. You review them afterwards in the Activity tab, where each one can be edited or deleted. If you want to approve every comment before it posts, pick a tool with a queue.\n\n### How long should an edited AI LinkedIn comment be?\n\nAim for **two to four crisp sentences (roughly 25 to 60 words)** for most feed discussions. One-line reactions (\"Totally agree with point #3\") rarely spark profile clicks, while eight-sentence mini-essays feel performative unless you were explicitly asked for a deep technical breakdown. After your four-pass edit, an ideal comment usually opens directly with your angle, shares one real detail or tradeoff, and stops cleanly\u2014or adds one narrow, genuine question.\n\n### Does LinkedIn penalize edited comments or AI-assisted replies?\n\nLinkedIn does not penalize you simply for clicking the Edit button on a comment to fix a typo or clarify a point, nor can it detect whether you used an AI draft as a starting point before editing it in your own words. What puts accounts at risk\u2014and suppresses real engagement\u2014is **how** low-quality automation behaves: cloud tools firing identical, unedited AI compliments across dozens of posts per hour from remote servers, or browser scripts running inhuman click cadences. Keeping a human in the loop, running automation safely and locally, and editing drafts so every reply contributes something original protects both your account standing and your reputation with readers. For a deeper look at protecting account health while scaling outreach, check out our framework on [automating social selling on LinkedIn without turning your pipeline into inbox spam](https://www.heyjunior.ai/blog/automate-social-selling-linkedin) and our guide to [features to look for in a LinkedIn automation platform](https://www.heyjunior.ai/blog/linkedin-automation-platform-features).\n\n## Building a 15-minute daily editing routine that actually pays off\n\nThe goal of using AI for LinkedIn commenting is never to remove yourself from the conversation. It is to remove the blank-page friction that keeps smart professionals silent while louder, less thoughtful peers own the feed.\n\nSet aside 15 minutes each morning, pull up six to eight relevant posts from your buyers, hiring managers, or industry peers, and let your drafting workflow handle the first rough angle. Then run each draft through the 20-second filter: cut the generic greeting, add one concrete detail from your own work, match the thread's real temperature, and delete any tidy AI wrap-up at the end. Over a few weeks, those small edits compound into something no auto-commenter can buy\u2014people start recognizing your name before you ever send a message.", "created_at": "2026-12-31T17:19:23.155050+00:00", "updated_at": "2026-12-31T17:19:23.155055+00:00"};
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+    <script>
+        function looksLikeHtml(content) {
+            return /<\/?[a-z][\s\S]*>/i.test(content);
+        }
+
+        function escapeHtml(content) {
+            return content
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatPlainText(content) {
+            return content
+                .split(/\n{2,}/)
+                .map(paragraph => `<p>${escapeHtml(paragraph).replace(/\n/g, '<br>')}</p>`)
+                .join('');
+        }
+
+        // The page header already renders the title, so drop a leading H1 the CMS repeats in the body.
+        function stripLeadingTitle(content) {
+            if (looksLikeHtml(content)) {
+                return content.replace(/^\s*<h1\b[^>]*>[\s\S]*?<\/h1>\s*/i, '');
+            }
+            return content.replace(/^\s*#\s+[^\n]*\n+/, '');
+        }
+
+        function renderArticleBody(rawContent) {
+            const content = stripLeadingTitle((rawContent || '').trim()).trim();
+            if (!content) {
+                return '<p>This article has no content yet.</p>';
+            }
+
+            if (looksLikeHtml(content)) {
+                if (window.DOMPurify) {
+                    return window.DOMPurify.sanitize(content);
+                }
+                return content;
+            }
+
+            if (window.marked) {
+                const markdownHtml = window.marked.parse(content, {
+                    gfm: true,
+                    breaks: true,
+                    mangle: false,
+                    headerIds: true
+                });
+                if (window.DOMPurify) {
+                    return window.DOMPurify.sanitize(markdownHtml);
+                }
+                return markdownHtml;
+            }
+
+            return formatPlainText(content);
+        }
+
+        function createShareButtons(url, title, position) {
+            const encodedUrl = encodeURIComponent(url);
+            const encodedTitle = encodeURIComponent(title);
+            
+            const buttons = [
+                {
+                    name: 'LinkedIn',
+                    url: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
+                    icon: '<svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>'
+                },
+                {
+                    name: 'X',
+                    url: `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`,
+                    icon: '<svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>'
+                },
+                {
+                    name: 'Facebook',
+                    url: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
+                    icon: '<svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>'
+                },
+                {
+                    name: 'WhatsApp',
+                    url: `https://api.whatsapp.com/send?text=${encodedTitle}%20${encodedUrl}`,
+                    icon: '<svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>'
+                },
+                {
+                    name: 'Reddit',
+                    url: `https://reddit.com/submit?url=${encodedUrl}&title=${encodedTitle}`,
+                    icon: '<svg viewBox="0 0 24 24"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.688-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/></svg>'
+                },
+                {
+                    name: 'Email',
+                    url: `mailto:?subject=${encodedTitle}&body=${encodedUrl}`,
+                    icon: '<svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>'
+                }
+            ];
+
+            let html = `<div class="share-row ${position === 'top' ? 'top-share' : ''}">`;
+            
+            buttons.forEach(btn => {
+                html += `<a href="${btn.url}" target="_blank" rel="noopener noreferrer" class="share-button" data-cta="share-${position}-${btn.name.toLowerCase()}">
+                    ${btn.icon} ${btn.name}
+                </a>`;
+            });
+
+            html += `<button class="share-button" onclick="navigator.clipboard.writeText('${url.replace(/'/g, "\\'")}'); alert('Link copied to clipboard!');" data-cta="share-${position}-copy">
+                <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg> Copy Link
+            </button>`;
+
+            if (navigator.share) {
+                html += `<button class="share-button" onclick="navigator.share({title: '${title.replace(/'/g, "\\'")}', url: '${url.replace(/'/g, "\\'")}'}).catch(console.error);" data-cta="share-${position}-native">
+                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg> Share
+                </button>`;
+            }
+
+            html += `</div>`;
+            return html;
+        }
+
+        document.addEventListener('DOMContentLoaded', async function() {
+            const container = document.getElementById('article-content');
+            
+            try {
+                let post;
+                
+                // If we have injected data (static page), use it directly
+                if (window.__INITIAL_ARTICLE_DATA__) {
+                    post = window.__INITIAL_ARTICLE_DATA__;
+                } else {
+                    // Otherwise, we are on the dynamic route, fetch from API
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const slug = urlParams.get('slug');
+                    
+                    if (!slug) {
+                        throw new Error('Article not found.');
+                    }
+                    
+                    // Redirect to the new static URL format
+                    window.location.replace(`/blog/${slug}/`);
+                    return;
+                }
+                
+                document.title = `${post.title} - Junior`;
+                
+                const date = new Date(post.published_at).toLocaleDateString();
+                const assetRoot = window.__INITIAL_ARTICLE_DATA__ ? '../../' : '';
+                const ctaSrc = 'blog-' + String(post.slug || 'article').replace(/[^a-z0-9-]/gi, '').slice(0, 60);
+                const isJobSeekerPost = /(job|recruit|hiring|career|resume|interview|candidate|applicant|sonara)/i
+                    .test((post.slug || '') + ' ' + (post.title || ''));
+                const tryItHref = assetRoot + 'try-it.html?goal=' + (isJobSeekerPost ? 'jobs' : 'sales') + '&src=' + encodeURIComponent(ctaSrc);
+                const trialHref = isJobSeekerPost
+                    ? assetRoot + 'register.html?src=' + encodeURIComponent(ctaSrc) + '&audience=jobseeker&identity=personal'
+                    : assetRoot + 'register.html?plan=enterprise&src=' + encodeURIComponent(ctaSrc) + '&audience=company&identity=company';
+                const navTrial = document.getElementById('article-nav-trial');
+                if (navTrial && isJobSeekerPost) {
+                    navTrial.href = assetRoot + 'register.html?src=article-nav&audience=jobseeker&identity=personal';
+                }
+                
+                const safeTitle = escapeHtml(post.title || '');
+                let html = `
+                    <header class="article-header">
+                        <h1 class="article-title">${safeTitle}</h1>
+                        <div class="article-meta">Published on ${date}</div>
+                    </header>
+                `;
+
+                const shareUrl = window.location.origin + window.location.pathname;
+                html += createShareButtons(shareUrl, post.title, 'top');
+                
+                if (post.featured_image_url) {
+                    html += `<img src="${escapeHtml(post.featured_image_url)}" alt="${safeTitle}" class="article-featured-image">`;
+                }
+                
+                html += `
+                    <div class="article-content">
+                        ${renderArticleBody(post.content)}
+                    </div>
+                    <aside class="article-cta" aria-label="Try Junior">
+                        <h2>${isJobSeekerPost ? 'See what Junior would say on a recruiter or hiring manager post' : 'See what Junior would say on a post from your market'}</h2>
+                        <p>${isJobSeekerPost ? 'Paste a real LinkedIn post and get the comment Junior would write for your job search. No login needed.' : 'Paste a real LinkedIn post and get the comment Junior would write for your business. No login needed.'}</p>
+                        <div class="article-cta-actions">
+                            <a href="${tryItHref}" class="primary-button" data-cta="article-cta-try-it">See a sample comment</a>
+                            <a href="${trialHref}" class="article-cta-secondary" data-cta="article-cta-trial">Start a 14-day free trial</a>
+                        </div>
+                        <p class="article-cta-fine">14 days free on every plan. Card required, $0 today, cancel anytime.</p>
+                    </aside>
+                `;
+                
+                html += createShareButtons(shareUrl, post.title, 'bottom');
+                
+                container.innerHTML = html;
+            } catch (err) {
+                container.innerHTML = `<p>${err.message}</p>`;
+                console.error(err);
+            }
+        });
+    </script>
+</body>
+</html>
